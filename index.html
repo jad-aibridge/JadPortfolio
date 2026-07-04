@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jad · Passerelle Business × IA</title>
+<meta name="description" content="Portfolio de Jad — profil hybride business & IA, Copilot 365, Agents IA, MSc AI for Business à Aivancity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============ CONFIG VISUELLE ============ */
+  :root{
+    --bg:#0E1116;
+    --bg-alt:#141A22;
+    --panel:#1A212B;
+    --panel-line: rgba(237,232,221,.10);
+    --ivory:#EDE8DD;
+    --ivory-dim:#B7B1A3;
+    --gold:#C9A24B;
+    --gold-2:#E9CE86;
+    --teal:#5FB6AE;
+    --steel:#7C8492;
+    --danger-space: 96px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Sora', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  section{padding: var(--danger-space) 6vw;}
+  h1,h2,h3{font-family:var(--font-display); font-weight:500; letter-spacing:.01em;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:.6em;
+    margin-bottom:1.1em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .section-head{max-width:640px; margin-bottom:3rem;}
+  .section-head h2{font-size:clamp(1.8rem, 3vw, 2.6rem); margin-bottom:.6rem;}
+  .section-head p{color:var(--ivory-dim); font-size:1rem;}
+  .container{max-width:1180px; margin:0 auto;}
+
+  ::selection{background:var(--gold); color:var(--bg);}
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 1.1rem 6vw;
+    background:rgba(14,17,22,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-size:1.25rem;
+    letter-spacing:.03em;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .logo span{color:var(--gold);}
+  nav ul{display:flex; gap:2rem; font-size:.86rem;}
+  nav ul li a{
+    position:relative; padding-bottom:4px; color:var(--ivory-dim);
+    transition:color .25s;
+  }
+  nav ul li a:hover{color:var(--ivory);}
+  nav ul li a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--gold); transition:width .25s;
+  }
+  nav ul li a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:1.4rem;}
+  #langToggle{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em;
+    border:1px solid var(--panel-line); background:transparent; color:var(--ivory);
+    padding:.45rem .8rem; cursor:pointer; transition:.25s;
+  }
+  #langToggle:hover{border-color:var(--gold); color:var(--gold);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-toggle span{width:22px; height:1.5px; background:var(--ivory);}
+
+  @media (max-width:860px){
+    nav ul{
+      position:fixed; inset:0 0 0 30%; top:0;
+      background:var(--bg-alt); flex-direction:column; justify-content:center; align-items:flex-start;
+      padding:3rem 2rem; gap:1.6rem; font-size:1.1rem;
+      transform:translateX(100%); transition:transform .35s ease;
+      border-left:1px solid var(--panel-line);
+    }
+    nav ul.open{transform:translateX(0);}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    position:relative;
+    padding-top: calc(var(--danger-space) + 2rem);
+    overflow:hidden;
+  }
+  .hero-dial{
+    position:absolute; right:-10%; top:50%; transform:translateY(-50%);
+    width:min(640px, 60vw); aspect-ratio:1/1; border-radius:50%;
+    background:
+      repeating-conic-gradient(var(--panel-line) 0deg 0.6deg, transparent 0.6deg 30deg);
+    border:1px solid var(--panel-line);
+    opacity:.55;
+  }
+  .hero-dial::before, .hero-dial::after{
+    content:""; position:absolute; left:50%; top:50%;
+    background:var(--gold); transform-origin:0% 50%;
+    border-radius:2px;
+  }
+  .hero-dial::before{ /* aiguille heures */
+    width:26%; height:2px; margin-top:-1px;
+    animation: spin-slow 480s linear infinite;
+    opacity:.8;
+  }
+  .hero-dial::after{ /* aiguille minutes */
+    width:36%; height:1.4px; margin-top:-.7px;
+    background:var(--teal);
+    animation: spin-slow 60s linear infinite;
+    opacity:.6;
+  }
+  @keyframes spin-slow{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  .hero-inner{position:relative; z-index:2; max-width:680px;}
+  .hero-inner .eyebrow{margin-bottom:1.4rem;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.05;
+    margin-bottom:1.2rem;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold);}
+  .hero p.tagline{
+    font-size:1.05rem; color:var(--ivory-dim); max-width:520px; margin-bottom:2.2rem;
+  }
+  .hero-cta{display:flex; gap:1rem; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    padding:.95rem 1.6rem; border:1px solid var(--gold); color:var(--gold);
+    transition:.25s; display:inline-block; background:transparent;
+  }
+  .btn:hover{background:var(--gold); color:var(--bg);}
+  .btn.ghost{border-color:var(--panel-line); color:var(--ivory-dim);}
+  .btn.ghost:hover{border-color:var(--ivory); color:var(--ivory); background:transparent;}
+
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:6vw; font-family:var(--font-mono);
+    font-size:.7rem; letter-spacing:.16em; color:var(--steel); text-transform:uppercase;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .scroll-cue::after{content:""; width:1px; height:34px; background:var(--steel); display:block; animation:scrollcue 1.8s ease-in-out infinite;}
+  @keyframes scrollcue{ 0%,100%{opacity:.2;} 50%{opacity:.9;} }
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;}
+  .about-text p{color:var(--ivory-dim); margin-bottom:1.1rem; max-width:52ch;}
+  .about-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem;}
+  .stat{border-top:1px solid var(--panel-line); padding-top:1rem;}
+  .stat .num{font-family:var(--font-display); font-size:2.2rem; color:var(--gold);}
+  .stat .label{font-family:var(--font-mono); font-size:.72rem; color:var(--steel); letter-spacing:.06em; text-transform:uppercase;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ============ DIAL / SKILLS (signature element) ============ */
+  .skills-wrap{display:grid; grid-template-columns:.85fr 1fr; gap:3rem; align-items:center;}
+  .dial-box{position:relative; width:100%; max-width:420px; aspect-ratio:1/1; margin:0 auto;}
+  .dial-face{
+    position:absolute; inset:0; border-radius:50%;
+    background: radial-gradient(circle at 50% 50%, var(--panel) 0%, var(--bg-alt) 72%);
+    border:1px solid var(--panel-line);
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--panel) 0%, var(--bg-alt) 72%),
+      repeating-conic-gradient(var(--panel-line) 0deg 0.7deg, transparent 0.7deg 30deg);
+  }
+  .dial-center{
+    position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px;
+    background:var(--gold); border-radius:50%; z-index:3;
+  }
+  .dial-hand{
+    position:absolute; left:50%; top:50%; height:2px; width:30%;
+    background:var(--gold); transform-origin:0 50%;
+    transform:rotate(35deg);
+  }
+  .marker{
+    position:absolute; transform:translate(-50%,-50%);
+    width:15px; height:15px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+    cursor:pointer; transition:.25s; z-index:4;
+  }
+  .marker:hover, .marker.active{background:var(--teal); box-shadow:0 0 0 6px rgba(95,182,174,.15);}
+  .skill-cards{display:flex; flex-direction:column; gap:.1rem;}
+  .skill-card{
+    border-top:1px solid var(--panel-line); padding:1.1rem 0; cursor:pointer; transition:.2s;
+    opacity:.55;
+  }
+  .skill-card:last-child{border-bottom:1px solid var(--panel-line);}
+  .skill-card.active{opacity:1;}
+  .skill-card .row{display:flex; justify-content:space-between; align-items:baseline;}
+  .skill-card h3{font-size:1.05rem; font-weight:500;}
+  .skill-card .lvl{font-family:var(--font-mono); font-size:.72rem; color:var(--gold);}
+  .skill-card p{color:var(--ivory-dim); font-size:.9rem; margin-top:.4rem; max-width:48ch;}
+  @media (max-width:860px){.skills-wrap{grid-template-columns:1fr;}}
+
+  /* ============ TIMELINE ============ */
+  .timeline{position:relative; padding-left:2.4rem;}
+  .timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--panel-line);}
+  .tl-item{position:relative; padding-bottom:2.6rem;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-2.4rem; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--gold);
+  }
+  .tl-item .meta{font-family:var(--font-mono); font-size:.72rem; color:var(--steel); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.3rem;}
+  .tl-item h3{font-size:1.2rem; margin-bottom:.3rem;}
+  .tl-item .role{color:var(--gold); font-size:.9rem; margin-bottom:.6rem; font-family:var(--font-mono);}
+  .tl-item p{color:var(--ivory-dim); max-width:60ch; font-size:.94rem;}
+
+  /* ============ EDUCATION ============ */
+  .edu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  .edu-card{border:1px solid var(--panel-line); padding:1.6rem; background:var(--panel);}
+  .edu-card .meta{font-family:var(--font-mono); font-size:.7rem; color:var(--teal); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.7rem;}
+  .edu-card h3{font-size:1.05rem; margin-bottom:.4rem;}
+  .edu-card p{color:var(--ivory-dim); font-size:.86rem;}
+  @media (max-width:860px){.edu-grid{grid-template-columns:1fr;}}
+
+  /* ============ FOCUS / PROJECTS ============ */
+  .focus-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  .focus-card{
+    border:1px solid var(--panel-line); padding:2rem 1.6rem; position:relative; overflow:hidden;
+    transition:.3s;
+  }
+  .focus-card:hover{border-color:var(--gold);}
+  .focus-card .idx{font-family:var(--font-mono); color:var(--steel); font-size:.75rem; margin-bottom:1.4rem; display:block;}
+  .focus-card h3{font-size:1.1rem; margin-bottom:.7rem;}
+  .focus-card p{color:var(--ivory-dim); font-size:.9rem;}
+  .focus-card .tags{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.1rem;}
+  .focus-card .tags span{font-family:var(--font-mono); font-size:.66rem; color:var(--gold); border:1px solid var(--panel-line); padding:.2rem .5rem;}
+  @media (max-width:860px){.focus-grid{grid-template-columns:1fr;}}
+
+  /* ============ LANGUAGES (jauges "réserve de marche") ============ */
+  .lang-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem;}
+  .lang-card{text-align:center;}
+  .gauge{width:104px; height:104px; margin:0 auto .9rem;}
+  .gauge circle{fill:none; stroke-width:4;}
+  .gauge .track{stroke:var(--panel-line);}
+  .gauge .fill{stroke:var(--gold); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset 1s ease;}
+  .gauge text{font-family:var(--font-mono); font-size:13px; fill:var(--ivory);}
+  .lang-card h3{font-size:.98rem; margin-bottom:.2rem;}
+  .lang-card p{font-family:var(--font-mono); font-size:.7rem; color:var(--steel); text-transform:uppercase;}
+  @media (max-width:860px){.lang-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ============ BEYOND ============ */
+  .beyond-list{display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem;}
+  .beyond-item{display:flex; gap:1rem; border-top:1px solid var(--panel-line); padding-top:1.1rem;}
+  .beyond-item .mark{font-family:var(--font-mono); color:var(--gold); font-size:.8rem;}
+  .beyond-item h3{font-size:1rem; margin-bottom:.3rem;}
+  .beyond-item p{color:var(--ivory-dim); font-size:.87rem;}
+  @media (max-width:700px){.beyond-list{grid-template-columns:1fr;}}
+
+  /* ============ CONTACT ============ */
+  .contact-wrap{
+    display:flex; flex-direction:column; align-items:flex-start; gap:1.6rem;
+    border:1px solid var(--panel-line); padding:3rem; background:var(--panel);
+  }
+  .contact-wrap h2{font-size:clamp(1.8rem,3.4vw,2.8rem); max-width:640px;}
+  .contact-links{display:flex; gap:1.2rem; flex-wrap:wrap;}
+  footer{
+    padding:2.4rem 6vw; border-top:1px solid var(--panel-line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    font-family:var(--font-mono); font-size:.72rem; color:var(--steel);
+  }
+
+  /* ============ CHATBOT FAQ ============ */
+  #chatFab{
+    position:fixed; bottom:1.6rem; right:1.6rem; z-index:200;
+    width:56px; height:56px; border-radius:50%;
+    background:var(--gold); color:var(--bg); border:none; cursor:pointer;
+    font-family:var(--font-display); font-size:1.3rem;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 24px rgba(0,0,0,.4);
+    transition:.25s;
+  }
+  #chatFab:hover{transform:scale(1.06);}
+  #chatPanel{
+    position:fixed; bottom:5.2rem; right:1.6rem; z-index:200;
+    width:320px; max-height:440px; background:var(--panel);
+    border:1px solid var(--panel-line); display:none; flex-direction:column;
+    box-shadow:0 12px 40px rgba(0,0,0,.5);
+  }
+  #chatPanel.open{display:flex;}
+  #chatHead{padding:.9rem 1rem; border-bottom:1px solid var(--panel-line); font-family:var(--font-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); display:flex; justify-content:space-between;}
+  #chatHead button{background:none; border:none; color:var(--steel); cursor:pointer; font-size:1rem;}
+  #chatBody{flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:.7rem; font-size:.85rem;}
+  .msg{max-width:85%; padding:.55rem .8rem; line-height:1.4;}
+  .msg.bot{background:var(--bg-alt); align-self:flex-start; color:var(--ivory-dim);}
+  .msg.user{background:var(--gold); color:var(--bg); align-self:flex-end;}
+  #chatChips{display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem 1rem; border-top:1px solid var(--panel-line);}
+  #chatChips button{
+    font-family:var(--font-mono); font-size:.68rem; border:1px solid var(--panel-line);
+    background:transparent; color:var(--ivory-dim); padding:.35rem .6rem; cursor:pointer; transition:.2s;
+  }
+  #chatChips button:hover{border-color:var(--gold); color:var(--gold);}
+  #chatInputRow{display:flex; border-top:1px solid var(--panel-line);}
+  #chatInput{flex:1; background:transparent; border:none; color:var(--ivory); padding:.8rem 1rem; font-family:var(--font-body); font-size:.85rem;}
+  #chatInput:focus{outline:none;}
+  #chatSend{background:none; border:none; color:var(--gold); padding:0 1rem; cursor:pointer;}
+
+  /* ============ Reveal on scroll ============ */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ============ Focus visibility & motion ============ */
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .hero-dial::before, .hero-dial::after{animation:none;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .scroll-cue::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="logo">JAD<span>.</span></div>
+  <button class="nav-toggle" id="navToggle" aria-label="menu"><span></span><span></span><span></span></button>
+  <nav>
+    <ul id="navList">
+      <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Parcours</a></li>
+      <li><a href="#focus" data-i18n="nav.focus">Projets</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <button id="langToggle">EN</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-dial" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="eyebrow" data-i18n="hero.eyebrow">Business × Intelligence Artificielle</div>
+    <h1 data-i18n-html="hero.title">Jad — passerelle entre le <em>business</em> et l'<em>IA</em></h1>
+    <p class="tagline" data-i18n="hero.tagline">De la category management à l'adoption de l'IA en entreprise : Copilot 365, Agents IA et stratégie d'adoption, avec un pied dans le métier et un pied dans la tech.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#experience" data-i18n="hero.cta1">Voir mon parcours</a>
+      <a class="btn ghost" href="#contact" data-i18n="hero.cta2">Me contacter</a>
+    </div>
+  </div>
+  <div class="scroll-cue" data-i18n="hero.scroll">Défiler</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="about.eyebrow">À propos</div>
+      <h2 data-i18n="about.title">Un profil hybride, façonné par le terrain</h2>
+    </div>
+    <div></div>
+  </div>
+  <div class="container about-grid" style="margin-top:-2rem;">
+    <div class="about-text reveal">
+      <p data-i18n="about.p1">Diplômé de Grenoble École de Management (Programme Grande École, English Track, puis Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, analyse financière et business development.</p>
+      <p data-i18n="about.p2">Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je rejoins le MSc AI for Business d'Aivancity (Paris-Villejuif) en alternance dès septembre 2026.</p>
+      <p data-i18n="about.p3">Mon positionnement : traduire les besoins métier en solutions IA concrètes — Copilot 365, agents Copilot Studio, stratégies d'adoption — plutôt que de faire de la technique pure.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat"><div class="num">4</div><div class="label" data-i18n="about.stat1">Langues parlées</div></div>
+      <div class="stat"><div class="num">3</div><div class="label" data-i18n="about.stat2">Secteurs traversés</div></div>
+      <div class="stat"><div class="num">Bac+6</div><div class="label" data-i18n="about.stat3">Grenoble EM</div></div>
+      <div class="stat"><div class="num">2026</div><div class="label" data-i18n="about.stat4">MSc AI for Business</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS DIAL ============ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="skills.eyebrow">Compétences</div>
+      <h2 data-i18n="skills.title">Le cadran de compétences</h2>
+      <p data-i18n="skills.sub">Chaque heure du cadran correspond à un pôle de compétence. Cliquez sur un repère pour en savoir plus.</p>
+    </div>
+    <div class="skills-wrap reveal">
+      <div class="dial-box">
+        <div class="dial-face"></div>
+        <div class="dial-hand" id="dialHand"></div>
+        <div class="dial-center"></div>
+        <!-- markers positioned in JS -->
+      </div>
+      <div class="skill-cards" id="skillCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="exp.eyebrow">Parcours</div>
+      <h2 data-i18n="exp.title">Expérience professionnelle</h2>
+    </div>
+    <div class="timeline reveal" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="edu.eyebrow">Formation</div>
+      <h2 data-i18n="edu.title">Éducation & certifications</h2>
+    </div>
+    <div class="edu-grid reveal" id="eduGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FOCUS / PROJECTS ============ -->
+<section id="focus">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="focus.eyebrow">Axes de travail</div>
+      <h2 data-i18n="focus.title">IA générative, Copilot 365 & agents</h2>
+      <p data-i18n="focus.sub">Le fil rouge de mon virage stratégique vers l'IA appliquée à l'entreprise.</p>
+    </div>
+    <div class="focus-grid reveal" id="focusGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section id="languages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="lang.eyebrow">Langues</div>
+      <h2 data-i18n="lang.title">Réserve de marche linguistique</h2>
+    </div>
+    <div class="lang-grid reveal" id="langGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BEYOND ============ -->
+<section id="beyond">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="beyond.eyebrow">Au-delà du travail</div>
+      <h2 data-i18n="beyond.title">Ce qui nourrit mon profil</h2>
+    </div>
+    <div class="beyond-list reveal" id="beyondList"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+      <h2 data-i18n="contact.title">Parlons de votre projet IA</h2>
+      <div class="contact-links">
+        <!-- TODO: remplace par tes vraies coordonnées -->
+        <a class="btn" href="mailto:jad@example.com" data-i18n="contact.email">Écrire un email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/ton-profil" target="_blank" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> Jad</div>
+  <div data-i18n="footer.note">Paris, France</div>
+</footer>
+
+<!-- ============ CHATBOT ============ -->
+<button id="chatFab" aria-label="Ouvrir le chat">✦</button>
+<div id="chatPanel">
+  <div id="chatHead"><span data-i18n="chat.title">FAQ — Jad</span><button id="chatClose">✕</button></div>
+  <div id="chatBody"></div>
+  <div id="chatChips"></div>
+  <div id="chatInputRow">
+    <input id="chatInput" type="text" data-i18n-placeholder="chat.placeholder" placeholder="Pose ta question…">
+    <button id="chatSend">→</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — modifie ces valeurs pour personnaliser le site
+   ============================================================ */
+const CONFIG = {
+  email: "jad@example.com",       // TODO: ton vrai email
+  linkedin: "https://linkedin.com/in/ton-profil" // TODO: ton vrai lien
+};
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   I18N — dictionnaire FR / EN
+   ============================================================ */
+const DICT = {
+  "nav.about": {fr:"À propos", en:"About"},
+  "nav.skills": {fr:"Compétences", en:"Skills"},
+  "nav.experience": {fr:"Parcours", en:"Experience"},
+  "nav.focus": {fr:"Projets", en:"Focus"},
+  "nav.contact": {fr:"Contact", en:"Contact"},
+  "hero.eyebrow": {fr:"Business × Intelligence Artificielle", en:"Business × Artificial Intelligence"},
+  "hero.tagline": {fr:"De la category management à l'adoption de l'IA en entreprise : Copilot 365, Agents IA et stratégie d'adoption, avec un pied dans le métier et un pied dans la tech.", en:"From category management to enterprise AI adoption: Copilot 365, AI Agents and adoption strategy — one foot in the business, one foot in the tech."},
+  "hero.cta1": {fr:"Voir mon parcours", en:"See my experience"},
+  "hero.cta2": {fr:"Me contacter", en:"Get in touch"},
+  "hero.scroll": {fr:"Défiler", en:"Scroll"},
+  "about.eyebrow": {fr:"À propos", en:"About"},
+  "about.title": {fr:"Un profil hybride, façonné par le terrain", en:"A hybrid profile, shaped in the field"},
+  "about.p1": {fr:"Diplômé de Grenoble École de Management (Programme Grande École, English Track, puis Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, analyse financière et business development.", en:"A graduate of Grenoble École de Management (Grande École Program, English Track, then Mastère Spécialisé in Innovation Technologies), I built my path across category management, financial analysis and business development."},
+  "about.p2": {fr:"Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je rejoins le MSc AI for Business d'Aivancity (Paris-Villejuif) en alternance dès septembre 2026.", en:"After reaching the limits of classic business analysis, I chose a strategic pivot toward applied enterprise AI: I'm joining Aivancity's MSc AI for Business (Paris-Villejuif) as a work-study student from September 2026."},
+  "about.p3": {fr:"Mon positionnement : traduire les besoins métier en solutions IA concrètes — Copilot 365, agents Copilot Studio, stratégies d'adoption — plutôt que de faire de la technique pure.", en:"My positioning: translating business needs into concrete AI solutions — Copilot 365, Copilot Studio agents, adoption strategy — rather than pure technical depth."},
+  "about.stat1": {fr:"Langues parlées", en:"Languages spoken"},
+  "about.stat2": {fr:"Secteurs traversés", en:"Sectors covered"},
+  "about.stat3": {fr:"Grenoble EM", en:"Grenoble EM"},
+  "about.stat4": {fr:"MSc AI for Business", en:"MSc AI for Business"},
+  "skills.eyebrow": {fr:"Compétences", en:"Skills"},
+  "skills.title": {fr:"Le cadran de compétences", en:"The skill dial"},
+  "skills.sub": {fr:"Chaque heure du cadran correspond à un pôle de compétence. Cliquez sur un repère pour en savoir plus.", en:"Each hour on the dial maps to a skill area. Click a marker to explore it."},
+  "exp.eyebrow": {fr:"Parcours", en:"Experience"},
+  "exp.title": {fr:"Expérience professionnelle", en:"Professional experience"},
+  "edu.eyebrow": {fr:"Formation", en:"Education"},
+  "edu.title": {fr:"Éducation & certifications", en:"Education & certifications"},
+  "focus.eyebrow": {fr:"Axes de travail", en:"Focus areas"},
+  "focus.title": {fr:"IA générative, Copilot 365 & agents", en:"Generative AI, Copilot 365 & agents"},
+  "focus.sub": {fr:"Le fil rouge de mon virage stratégique vers l'IA appliquée à l'entreprise.", en:"The throughline of my strategic pivot toward applied enterprise AI."},
+  "lang.eyebrow": {fr:"Langues", en:"Languages"},
+  "lang.title": {fr:"Réserve de marche linguistique", en:"Language power reserve"},
+  "beyond.eyebrow": {fr:"Au-delà du travail", en:"Beyond work"},
+  "beyond.title": {fr:"Ce qui nourrit mon profil", en:"What shapes my profile"},
+  "contact.eyebrow": {fr:"Contact", en:"Contact"},
+  "contact.title": {fr:"Parlons de votre projet IA", en:"Let's talk about your AI project"},
+  "contact.email": {fr:"Écrire un email", en:"Send an email"},
+  "contact.linkedin": {fr:"LinkedIn", en:"LinkedIn"},
+  "footer.note": {fr:"Paris, France", en:"Paris, France"},
+  "chat.title": {fr:"FAQ — Jad", en:"FAQ — Jad"},
+  "chat.placeholder": {fr:"Pose ta question…", en:"Ask a question…"}
+};
+
+const heroTitle = {
+  fr: 'Jad — passerelle entre le <em>business</em> et l\'<em>IA</em>',
+  en: 'Jad — bridging <em>business</em> and <em>AI</em>'
+};
+
+let currentLang = 'fr';
+
+function applyLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(DICT[key]) el.textContent = DICT[key][lang];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if(DICT[key]) el.setAttribute('placeholder', DICT[key][lang]);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(key === 'hero.title') el.innerHTML = heroTitle[lang];
+  });
+  document.getElementById('langToggle').textContent = lang === 'fr' ? 'EN' : 'FR';
+  renderSkills(); renderTimeline(); renderEdu(); renderFocus(); renderLang(); renderBeyond();
+}
+
+document.getElementById('langToggle').addEventListener('click', ()=>{
+  applyLang(currentLang === 'fr' ? 'en' : 'fr');
+});
+
+/* ============================================================
+   DONNÉES — modifie librement ce contenu
+   ============================================================ */
+const SKILLS = [
+  { angle:0,
+    fr:{title:"Adoption IA & Change", desc:"Copilot 365, agents Copilot Studio, méthodologie d'adoption en entreprise."},
+    en:{title:"AI Adoption & Change", desc:"Copilot 365, Copilot Studio agents, enterprise adoption methodology."},
+    level:82 },
+  { angle:60,
+    fr:{title:"Business Development", desc:"Vente B2B de solutions data & IA, prospection, cycle de vente complexe."},
+    en:{title:"Business Development", desc:"B2B sales of data & AI solutions, prospecting, complex sales cycles."},
+    level:85 },
+  { angle:120,
+    fr:{title:"Analyse & Finance", desc:"Analyse de coûts, category management, lecture de données business."},
+    en:{title:"Analysis & Finance", desc:"Cost analysis, category management, reading business data."},
+    level:78 },
+  { angle:180,
+    fr:{title:"Langues", desc:"Français, anglais (C1, TOEIC 880+), arabe, espagnol (B2)."},
+    en:{title:"Languages", desc:"French, English (C1, TOEIC 880+), Arabic, Spanish (B2)."},
+    level:90 },
+  { angle:240,
+    fr:{title:"Univers Luxe", desc:"Horlogerie, mode, certification Inside LVMH 2024, expérience mannequinat."},
+    en:{title:"Luxury Universe", desc:"Horology, fashion, Inside LVMH 2024 certification, modeling experience."},
+    level:75 },
+  { angle:300,
+    fr:{title:"Outils & Data", desc:"Copilot Studio, notions Power BI, structuration et lecture de données."},
+    en:{title:"Tools & Data", desc:"Copilot Studio, Power BI basics, data structuring and reading."},
+    level:70 },
+];
+
+function polar(angle, r, c){
+  const rad = (angle-90) * Math.PI/180;
+  return { x: c + r*Math.cos(rad), y: c + r*Math.sin(rad) };
+}
+
+function renderDialMarkers(){
+  const box = document.querySelector('.dial-box');
+  document.querySelectorAll('.marker').forEach(m=>m.remove());
+  const size = 170; // half of viewbox-equivalent, percentages computed below
+  SKILLS.forEach((s, i)=>{
+    const p = polar(s.angle, 44, 50); // percentages: center 50,50 radius 44
+    const el = document.createElement('div');
+    el.className = 'marker';
+    el.style.left = p.x + '%';
+    el.style.top = p.y + '%';
+    el.dataset.index = i;
+    el.title = s[currentLang].title;
+    el.addEventListener('click', ()=> setActiveSkill(i));
+    box.appendChild(el);
+  });
+}
+
+function setActiveSkill(i){
+  document.querySelectorAll('.marker').forEach((m,idx)=> m.classList.toggle('active', idx===i));
+  document.querySelectorAll('.skill-card').forEach((c,idx)=> c.classList.toggle('active', idx===i));
+  const hand = document.getElementById('dialHand');
+  hand.style.transform = `rotate(${SKILLS[i].angle - 90}deg)`;
+}
+
+function renderSkills(){
+  const wrap = document.getElementById('skillCards');
+  wrap.innerHTML = '';
+  SKILLS.forEach((s,i)=>{
+    const d = document.createElement('div');
+    d.className = 'skill-card' + (i===0 ? ' active' : '');
+    d.innerHTML = `<div class="row"><h3>${s[currentLang].title}</h3><span class="lvl">${s.level}%</span></div><p>${s[currentLang].desc}</p>`;
+    d.addEventListener('click', ()=> setActiveSkill(i));
+    wrap.appendChild(d);
+  });
+  renderDialMarkers();
+  setActiveSkill(0);
+}
+
+const EXPERIENCE = [
+  { meta:{fr:"2024 — 2025", en:"2024 — 2025"},
+    role:"Links Consultant",
+    fr:{title:"Business Developer — Data & IA", desc:"Vente en B2B de solutions data et IA. Conception d'agents dans Copilot Studio pour des cas d'usage clients. Rôle de passerelle entre besoins métier et solutions techniques."},
+    en:{title:"Business Developer — Data & AI", desc:"B2B sales of data and AI solutions. Built agents in Copilot Studio for client use cases. Acted as the bridge between business needs and technical solutions."} },
+  { meta:{fr:"2023", en:"2023"},
+    role:"SAGE Automotive Interiors",
+    fr:{title:"Analyste financier & coûts", desc:"Analyse des coûts de production, reporting financier, appui à la prise de décision opérationnelle."},
+    en:{title:"Financial & Cost Analyst", desc:"Production cost analysis, financial reporting, support for operational decision-making."} },
+  { meta:{fr:"2022", en:"2022"},
+    role:"Centrale Intersport France",
+    fr:{title:"Category Manager", desc:"Gestion de catégorie produit, analyse des ventes, relation avec les fournisseurs. Premier contact avec les limites de l'analyse business sans outils IA."},
+    en:{title:"Category Manager", desc:"Product category management, sales analysis, supplier relations. First encounter with the limits of business analysis without AI tooling."} },
+];
+
+function renderTimeline(){
+  const wrap = document.getElementById('timeline');
+  wrap.innerHTML = '';
+  EXPERIENCE.forEach(e=>{
+    const d = document.createElement('div');
+    d.className = 'tl-item';
+    d.innerHTML = `<div class="meta">${e.meta[currentLang]}</div>
+      <h3>${e.role}</h3>
+      <div class="role">${e[currentLang].title}</div>
+      <p>${e[currentLang].desc}</p>`;
+    wrap.appendChild(d);
+  });
+}
+
+const EDUCATION = [
+  { meta:{fr:"Dès sept. 2026 · Alternance", en:"From Sep 2026 · Work-study"},
+    school:"Aivancity, Paris-Villejuif",
+    fr:{desc:"MSc AI for Business — un jour de cours par semaine en alternance."},
+    en:{desc:"MSc AI for Business — one day of classes per week, work-study rhythm."} },
+  { meta:{fr:"Mastère Spécialisé", en:"Mastère Spécialisé"},
+    school:"Grenoble École de Management",
+    fr:{desc:"Technologies d'Innovation."},
+    en:{desc:"Innovation Technologies."} },
+  { meta:{fr:"Programme Grande École", en:"Grande École Program"},
+    school:"Grenoble École de Management",
+    fr:{desc:"English Track — Bac+6."},
+    en:{desc:"English Track — 6-year postgraduate degree."} },
+];
+
+function renderEdu(){
+  const wrap = document.getElementById('eduGrid');
+  wrap.innerHTML = '';
+  EDUCATION.forEach(e=>{
+    const d = document.createElement('div');
+    d.className = 'edu-card';
+    d.innerHTML = `<div class="meta">${e.meta[currentLang]}</div><h3>${e.school}</h3><p>${e[currentLang].desc}</p>`;
+    wrap.appendChild(d);
+  });
+}
+
+const FOCUS = [
+  { fr:{title:"Agents Copilot Studio", desc:"Conception d'agents pour des cas d'usage métier concrets : automatisation de tâches, assistance commerciale, structuration de données."}, tags:["Copilot Studio","Agents IA"] },
+  { fr:{title:"Stratégie d'adoption IA", desc:"Méthodologie de déploiement et de change management pour l'adoption de Copilot 365 à grande échelle en entreprise."}, tags:["Copilot 365","Change Management"],
+    en:{title:"AI Adoption Strategy", desc:"Deployment and change-management methodology for large-scale enterprise Copilot 365 adoption."} },
+  { fr:{title:"Passerelle Business ↔ Tech", desc:"Traduire les besoins métier en solutions IA concrètes, sans jargon technique inutile — mon positionnement central."}, tags:["Business Analysis","IA Générative"],
+    en:{title:"Business ↔ Tech Bridge", desc:"Translating business needs into concrete AI solutions, without unnecessary technical jargon — my core positioning."} },
+];
+FOCUS[0].en = {title:"Copilot Studio Agents", desc:"Designing agents for real business use cases: task automation, sales assistance, data structuring."};
+
+function renderFocus(){
+  const wrap = document.getElementById('focusGrid');
+  wrap.innerHTML = '';
+  FOCUS.forEach((f,i)=>{
+    const d = document.createElement('div');
+    d.className = 'focus-card';
+    d.innerHTML = `<span class="idx">0${i+1}</span><h3>${f[currentLang].title}</h3><p>${f[currentLang].desc}</p>
+      <div class="tags">${f.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+    wrap.appendChild(d);
+  });
+}
+
+const LANGS = [
+  { name:"Français", level:100, sub:{fr:"Langue maternelle", en:"Native"} },
+  { name:"English", level:88, sub:{fr:"C1 · TOEIC 880+", en:"C1 · TOEIC 880+"} },
+  { name:"العربية", level:100, sub:{fr:"Langue maternelle", en:"Native"} },
+  { name:"Español", level:65, sub:{fr:"Niveau B2", en:"B2 level"} },
+];
+
+function gaugeSVG(level){
+  const r = 44, c = 2*Math.PI*r;
+  const offset = c * (1 - level/100);
+  return `<svg class="gauge" viewBox="0 0 104 104">
+    <circle class="track" cx="52" cy="52" r="${r}"></circle>
+    <circle class="fill" cx="52" cy="52" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"></circle>
+    <text x="52" y="57" text-anchor="middle">${level}%</text>
+  </svg>`;
+}
+
+function renderLang(){
+  const wrap = document.getElementById('langGrid');
+  wrap.innerHTML = '';
+  LANGS.forEach(l=>{
+    const d = document.createElement('div');
+    d.className = 'lang-card';
+    d.innerHTML = `${gaugeSVG(l.level)}<h3>${l.name}</h3><p>${l.sub[currentLang]}</p>`;
+    wrap.appendChild(d);
+  });
+}
+
+const BEYOND = [
+  { mark:"✦", fr:{title:"Inside LVMH 2024", desc:"Certification sur l'univers et les codes du luxe."}, en:{title:"Inside LVMH 2024", desc:"Certification on the codes and culture of luxury."} },
+  { mark:"✦", fr:{title:"Horlogerie & mode", desc:"Passion pour l'univers du luxe, expérience en mannequinat et représentation de marque."}, en:{title:"Horology & fashion", desc:"Passion for the luxury world, modeling and brand representation experience."} },
+  { mark:"✦", fr:{title:"Bénévolat APAJH", desc:"Accompagnement de personnes en situation de handicap via des missions de mécénat de compétences."}, en:{title:"APAJH volunteering", desc:"Supporting people with disabilities through skills-based volunteering."} },
+  { mark:"✦", fr:{title:"Discipline sportive", desc:"Pratique sportive régulière, en parallèle des études et du travail."}, en:{title:"Sporting discipline", desc:"Consistent sports practice alongside studies and work."} },
+];
+
+function renderBeyond(){
+  const wrap = document.getElementById('beyondList');
+  wrap.innerHTML = '';
+  BEYOND.forEach(b=>{
+    const d = document.createElement('div');
+    d.className = 'beyond-item';
+    d.innerHTML = `<div class="mark">${b.mark}</div><div><h3>${b[currentLang].title}</h3><p>${b[currentLang].desc}</p></div>`;
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   NAV mobile
+   ============================================================ */
+document.getElementById('navToggle').addEventListener('click', ()=>{
+  document.getElementById('navList').classList.toggle('open');
+});
+document.querySelectorAll('#navList a').forEach(a=>{
+  a.addEventListener('click', ()=> document.getElementById('navList').classList.remove('open'));
+});
+
+/* ============================================================
+   Reveal on scroll
+   ============================================================ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* ============================================================
+   CHATBOT FAQ (règles simples, pas d'appel API)
+   ============================================================ */
+const FAQ = [
+  { keys:["profil","who are you","présente","presente","qui es"],
+    fr:"Jad est un profil hybride business × IA : category management, analyse financière et business development data/IA, aujourd'hui en MSc AI for Business à Aivancity.",
+    en:"Jad has a hybrid business × AI profile: category management, financial analysis and data/AI business development, now pursuing an MSc AI for Business at Aivancity." },
+  { keys:["formation","étude","etude","school","education","aivancity","gem","grenoble"],
+    fr:"Diplômé de Grenoble École de Management (PGE + Mastère Spécialisé), il rejoint le MSc AI for Business d'Aivancity en alternance dès septembre 2026.",
+    en:"A graduate of Grenoble École de Management (PGE + Mastère Spécialisé), he's joining Aivancity's MSc AI for Business as a work-study student from September 2026." },
+  { keys:["langue","language","parle","speak"],
+    fr:"Il est quadrilingue : français, anglais (C1, TOEIC 880+), arabe et espagnol (B2).",
+    en:"He's quadrilingual: French, English (C1, TOEIC 880+), Arabic and Spanish (B2)." },
+  { keys:["contact","email","mail","joindre","reach","linkedin"],
+    fr:`Vous pouvez le contacter par email (${CONFIG.email}) ou via LinkedIn — liens dans la section Contact.`,
+    en:`You can reach him by email (${CONFIG.email}) or via LinkedIn — links in the Contact section.` },
+  { keys:["copilot","agent","ia","ai","projet"],
+    fr:"Il a une expérience concrète de conception d'agents dans Copilot Studio et se positionne sur les stratégies d'adoption de l'IA en entreprise.",
+    en:"He has hands-on experience building agents in Copilot Studio and focuses on enterprise AI adoption strategy." },
+];
+
+const DEFAULT_ANSWER = {
+  fr: "Je n'ai pas cette information précise — le mieux est de contacter Jad directement via la section Contact !",
+  en: "I don't have that exact information — the best move is to contact Jad directly via the Contact section!"
+};
+
+const CHIPS = [
+  {fr:"Quel est ton profil ?", en:"What's your profile?"},
+  {fr:"Quelle formation ?", en:"What education?"},
+  {fr:"Quelles langues ?", en:"What languages?"},
+  {fr:"Comment te contacter ?", en:"How to contact you?"},
+];
+
+function chatAnswer(text){
+  const t = text.toLowerCase();
+  const hit = FAQ.find(f => f.keys.some(k => t.includes(k)));
+  return hit ? hit[currentLang] : DEFAULT_ANSWER[currentLang];
+}
+
+function addMsg(text, who){
+  const body = document.getElementById('chatBody');
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+
+function renderChips(){
+  const wrap = document.getElementById('chatChips');
+  wrap.innerHTML = '';
+  CHIPS.forEach(c=>{
+    const b = document.createElement('button');
+    b.textContent = c[currentLang];
+    b.addEventListener('click', ()=>{
+      addMsg(c[currentLang], 'user');
+      setTimeout(()=> addMsg(chatAnswer(c.fr + ' ' + c.en), 'bot'), 300);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+document.getElementById('chatFab').addEventListener('click', ()=>{
+  const panel = document.getElementById('chatPanel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open') && document.getElementById('chatBody').children.length === 0){
+    addMsg(currentLang==='fr' ? "Bonjour ! Une question sur le profil de Jad ?" : "Hi! Any question about Jad's profile?", 'bot');
+    renderChips();
+  }
+});
+document.getElementById('chatClose').addEventListener('click', ()=>{
+  document.getElementById('chatPanel').classList.remove('open');
+});
+document.getElementById('chatSend').addEventListener('click', sendChat);
+document.getElementById('chatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendChat(); });
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const val = input.value.trim();
+  if(!val) return;
+  addMsg(val, 'user');
+  input.value = '';
+  setTimeout(()=> addMsg(chatAnswer(val), 'bot'), 300);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+applyLang('fr');
+</script>
+</body>
+</html>
