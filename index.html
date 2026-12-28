@@ -3,11 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jad · Passerelle Business × IA</title>
-<meta name="description" content="Portfolio de Jad — profil hybride business & IA, Copilot 365, Agents IA, MSc AI for Business à Aivancity.">
+<title>Jad Sayadi · Business × Data × IA</title>
+<meta name="description" content="Portfolio de Jad Sayadi — profil hybride business & data/IA : category management, finance d'entreprise, MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
+<link rel="canonical" href="https://jad-aibridge.github.io/JadPortfolio/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1116'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23C9A24B' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jad Sayadi · Business × Data × IA">
+<meta property="og:description" content="Profil hybride business & data/IA — category management, finance d'entreprise, MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
+<meta property="og:url" content="https://jad-aibridge.github.io/JadPortfolio/">
+<meta property="og:image" content="https://jad-aibridge.github.io/JadPortfolio/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jad Sayadi · Business × Data × IA">
+<meta name="twitter:description" content="Profil hybride business & data/IA — MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
+<meta name="twitter:image" content="https://jad-aibridge.github.io/JadPortfolio/assets/og-cover.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jad Sayadi",
+  "url": "https://jad-aibridge.github.io/JadPortfolio/",
+  "email": "mailto:jadsayadi2002@gmail.com",
+  "sameAs": ["https://www.linkedin.com/in/jadsayadi/", "https://github.com/jad-aibridge"],
+  "jobTitle": "MSc AI for Business student",
+  "alumniOf": ["Aivancity", "Grenoble École de Management", "SKEMA Business School"],
+  "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}
+}
+</script>
 <style>
   /* ============ CONFIG VISUELLE ============ */
   :root{
@@ -99,8 +127,11 @@
     padding:.45rem .8rem; cursor:pointer; transition:.25s;
   }
   #langToggle:hover{border-color:var(--gold); color:var(--gold);}
-  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
-  .nav-toggle span{width:22px; height:1.5px; background:var(--ivory);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; z-index:101; position:relative;}
+  .nav-toggle span{width:22px; height:1.5px; background:var(--ivory); transition:transform .25s, opacity .25s;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
   @media (max-width:860px){
     nav ul{
@@ -179,6 +210,7 @@
 
   /* ============ ABOUT ============ */
   .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;}
+  .about-text h2{font-size:clamp(1.8rem, 3vw, 2.6rem); margin-bottom:1.6rem;}
   .about-text p{color:var(--ivory-dim); margin-bottom:1.1rem; max-width:52ch;}
   .about-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem;}
   .stat{border-top:1px solid var(--panel-line); padding-top:1rem;}
@@ -241,15 +273,20 @@
   .tl-item p{color:var(--ivory-dim); max-width:60ch; font-size:.94rem;}
 
   /* ============ EDUCATION ============ */
-  .edu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  .edu-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:1.4rem;}
   .edu-card{border:1px solid var(--panel-line); padding:1.6rem; background:var(--panel);}
   .edu-card .meta{font-family:var(--font-mono); font-size:.7rem; color:var(--teal); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.7rem;}
   .edu-card h3{font-size:1.05rem; margin-bottom:.4rem;}
   .edu-card p{color:var(--ivory-dim); font-size:.86rem;}
-  @media (max-width:860px){.edu-grid{grid-template-columns:1fr;}}
+  .cert-subhead{
+    font-family:var(--font-display); font-weight:500; font-size:1.2rem;
+    margin:2.6rem 0 1.2rem; color:var(--ivory-dim);
+  }
+  .cert-grid .edu-card{padding:1.2rem 1.4rem;}
+  .cert-grid .edu-card h3{font-size:.95rem;}
 
   /* ============ FOCUS / PROJECTS ============ */
-  .focus-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  .focus-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:1.4rem;}
   .focus-card{
     border:1px solid var(--panel-line); padding:2rem 1.6rem; position:relative; overflow:hidden;
     transition:.3s;
@@ -368,9 +405,9 @@
 <section class="hero">
   <div class="hero-dial" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <div class="eyebrow" data-i18n="hero.eyebrow">Business × Intelligence Artificielle</div>
-    <h1 data-i18n-html="hero.title">Jad — passerelle entre le <em>business</em> et l'<em>IA</em></h1>
-    <p class="tagline" data-i18n="hero.tagline">De la category management à l'adoption de l'IA en entreprise : Copilot 365, Agents IA et stratégie d'adoption, avec un pied dans le métier et un pied dans la tech.</p>
+    <div class="eyebrow" data-i18n="hero.eyebrow">Business × Data × Intelligence Artificielle</div>
+    <h1 data-i18n-html="hero.title">Jad — passerelle entre le <em>business</em> et la <em>data/IA</em></h1>
+    <p class="tagline" data-i18n="hero.tagline">De la category management à la Business Intelligence et aux agents IA : MSc AI for Business à Aivancity, projets concrets de data et d'automatisation, un pied dans le métier et un pied dans la tech.</p>
     <div class="hero-cta">
       <a class="btn" href="#experience" data-i18n="hero.cta1">Voir mon parcours</a>
       <a class="btn ghost" href="#contact" data-i18n="hero.cta2">Me contacter</a>
@@ -382,23 +419,18 @@
 <!-- ============ ABOUT ============ -->
 <section id="about">
   <div class="container about-grid">
-    <div class="reveal">
+    <div class="about-text reveal">
       <div class="eyebrow" data-i18n="about.eyebrow">À propos</div>
       <h2 data-i18n="about.title">Un profil hybride, façonné par le terrain</h2>
-    </div>
-    <div></div>
-  </div>
-  <div class="container about-grid" style="margin-top:-2rem;">
-    <div class="about-text reveal">
-      <p data-i18n="about.p1">Diplômé de Grenoble École de Management (Programme Grande École, English Track, puis Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, analyse financière et business development.</p>
-      <p data-i18n="about.p2">Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je rejoins le MSc AI for Business d'Aivancity (Paris-Villejuif) en alternance dès septembre 2026.</p>
-      <p data-i18n="about.p3">Mon positionnement : traduire les besoins métier en solutions IA concrètes — Copilot 365, agents Copilot Studio, stratégies d'adoption — plutôt que de faire de la technique pure.</p>
+      <p data-i18n="about.p1">Diplômé de SKEMA Business School (Licence Économie & Gestion) et de Grenoble École de Management (Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, finance d'entreprise et business development.</p>
+      <p data-i18n="about.p2">Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je suis depuis octobre 2026 le MSc AI for Business d'Aivancity (Paris-Villejuif).</p>
+      <p data-i18n="about.p3">Mon positionnement : traduire les besoins métier en solutions IA concrètes — Business Intelligence, agents Copilot Studio, bases du développement data (Python, SQL) — pour prolonger cette passerelle jusqu'au terrain technique.</p>
     </div>
     <div class="about-stats reveal">
       <div class="stat"><div class="num">4</div><div class="label" data-i18n="about.stat1">Langues parlées</div></div>
-      <div class="stat"><div class="num">3</div><div class="label" data-i18n="about.stat2">Secteurs traversés</div></div>
-      <div class="stat"><div class="num">Bac+6</div><div class="label" data-i18n="about.stat3">Grenoble EM</div></div>
-      <div class="stat"><div class="num">2026</div><div class="label" data-i18n="about.stat4">MSc AI for Business</div></div>
+      <div class="stat"><div class="num">4</div><div class="label" data-i18n="about.stat2">Secteurs traversés</div></div>
+      <div class="stat"><div class="num">Bac+5</div><div class="label" data-i18n="about.stat3">Grenoble EM / SKEMA</div></div>
+      <div class="stat"><div class="num">2027</div><div class="label" data-i18n="about.stat4">MSc AI for Business</div></div>
     </div>
   </div>
 </section>
@@ -442,6 +474,8 @@
       <h2 data-i18n="edu.title">Éducation & certifications</h2>
     </div>
     <div class="edu-grid reveal" id="eduGrid"></div>
+    <h3 class="cert-subhead reveal" data-i18n="edu.certSubhead">Certifications</h3>
+    <div class="edu-grid cert-grid reveal" id="certGrid"></div>
   </div>
 </section>
 
@@ -450,8 +484,8 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow" data-i18n="focus.eyebrow">Axes de travail</div>
-      <h2 data-i18n="focus.title">IA générative, Copilot 365 & agents</h2>
-      <p data-i18n="focus.sub">Le fil rouge de mon virage stratégique vers l'IA appliquée à l'entreprise.</p>
+      <h2 data-i18n="focus.title">Agents IA, data & automatisation</h2>
+      <p data-i18n="focus.sub">Des projets concrets, du prototype d'agent au tableau de bord, qui incarnent mon virage vers l'IA appliquée.</p>
     </div>
     <div class="focus-grid reveal" id="focusGrid"></div>
   </div>
@@ -486,9 +520,9 @@
       <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
       <h2 data-i18n="contact.title">Parlons de votre projet IA</h2>
       <div class="contact-links">
-        <!-- TODO: remplace par tes vraies coordonnées -->
-        <a class="btn" href="mailto:jad@example.com" data-i18n="contact.email">Écrire un email</a>
-        <a class="btn ghost" href="https://linkedin.com/in/ton-profil" target="_blank" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a>
+        <a class="btn" href="mailto:jadsayadi2002@gmail.com" data-i18n="contact.email">Écrire un email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jadsayadi/" target="_blank" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/jad-aibridge" target="_blank" rel="noopener" data-i18n="contact.github">GitHub</a>
       </div>
     </div>
   </div>
@@ -516,8 +550,9 @@
    CONFIG — modifie ces valeurs pour personnaliser le site
    ============================================================ */
 const CONFIG = {
-  email: "jad@example.com",       // TODO: ton vrai email
-  linkedin: "https://linkedin.com/in/ton-profil" // TODO: ton vrai lien
+  email: "jadsayadi2002@gmail.com",
+  linkedin: "https://www.linkedin.com/in/jadsayadi/",
+  github: "https://github.com/jad-aibridge"
 };
 
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -531,19 +566,19 @@ const DICT = {
   "nav.experience": {fr:"Parcours", en:"Experience"},
   "nav.focus": {fr:"Projets", en:"Focus"},
   "nav.contact": {fr:"Contact", en:"Contact"},
-  "hero.eyebrow": {fr:"Business × Intelligence Artificielle", en:"Business × Artificial Intelligence"},
-  "hero.tagline": {fr:"De la category management à l'adoption de l'IA en entreprise : Copilot 365, Agents IA et stratégie d'adoption, avec un pied dans le métier et un pied dans la tech.", en:"From category management to enterprise AI adoption: Copilot 365, AI Agents and adoption strategy — one foot in the business, one foot in the tech."},
+  "hero.eyebrow": {fr:"Business × Data × Intelligence Artificielle", en:"Business × Data × Artificial Intelligence"},
+  "hero.tagline": {fr:"De la category management à la Business Intelligence et aux agents IA : MSc AI for Business à Aivancity, projets concrets de data et d'automatisation, un pied dans le métier et un pied dans la tech.", en:"From category management to Business Intelligence and AI agents: MSc AI for Business at Aivancity, hands-on data and automation projects — one foot in the business, one foot in the tech."},
   "hero.cta1": {fr:"Voir mon parcours", en:"See my experience"},
   "hero.cta2": {fr:"Me contacter", en:"Get in touch"},
   "hero.scroll": {fr:"Défiler", en:"Scroll"},
   "about.eyebrow": {fr:"À propos", en:"About"},
   "about.title": {fr:"Un profil hybride, façonné par le terrain", en:"A hybrid profile, shaped in the field"},
-  "about.p1": {fr:"Diplômé de Grenoble École de Management (Programme Grande École, English Track, puis Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, analyse financière et business development.", en:"A graduate of Grenoble École de Management (Grande École Program, English Track, then Mastère Spécialisé in Innovation Technologies), I built my path across category management, financial analysis and business development."},
-  "about.p2": {fr:"Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je rejoins le MSc AI for Business d'Aivancity (Paris-Villejuif) en alternance dès septembre 2026.", en:"After reaching the limits of classic business analysis, I chose a strategic pivot toward applied enterprise AI: I'm joining Aivancity's MSc AI for Business (Paris-Villejuif) as a work-study student from September 2026."},
-  "about.p3": {fr:"Mon positionnement : traduire les besoins métier en solutions IA concrètes — Copilot 365, agents Copilot Studio, stratégies d'adoption — plutôt que de faire de la technique pure.", en:"My positioning: translating business needs into concrete AI solutions — Copilot 365, Copilot Studio agents, adoption strategy — rather than pure technical depth."},
+  "about.p1": {fr:"Diplômé de SKEMA Business School (Licence Économie & Gestion) et de Grenoble École de Management (Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, finance d'entreprise et business development.", en:"A graduate of SKEMA Business School (Licence in Economics & Management) and Grenoble École de Management (Mastère Spécialisé in Innovation Technologies), I built my path across category management, corporate finance and business development."},
+  "about.p2": {fr:"Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je suis depuis octobre 2026 le MSc AI for Business d'Aivancity (Paris-Villejuif).", en:"After reaching the limits of classic business analysis, I chose a strategic pivot toward applied enterprise AI: since October 2026 I've been pursuing Aivancity's MSc AI for Business (Paris-Villejuif)."},
+  "about.p3": {fr:"Mon positionnement : traduire les besoins métier en solutions IA concrètes — Business Intelligence, agents Copilot Studio, bases du développement data (Python, SQL) — pour prolonger cette passerelle jusqu'au terrain technique.", en:"My positioning: translating business needs into concrete AI solutions — Business Intelligence, Copilot Studio agents, foundational data development (Python, SQL) — extending that bridge onto technical ground."},
   "about.stat1": {fr:"Langues parlées", en:"Languages spoken"},
   "about.stat2": {fr:"Secteurs traversés", en:"Sectors covered"},
-  "about.stat3": {fr:"Grenoble EM", en:"Grenoble EM"},
+  "about.stat3": {fr:"Grenoble EM / SKEMA", en:"Grenoble EM / SKEMA"},
   "about.stat4": {fr:"MSc AI for Business", en:"MSc AI for Business"},
   "skills.eyebrow": {fr:"Compétences", en:"Skills"},
   "skills.title": {fr:"Le cadran de compétences", en:"The skill dial"},
@@ -552,9 +587,10 @@ const DICT = {
   "exp.title": {fr:"Expérience professionnelle", en:"Professional experience"},
   "edu.eyebrow": {fr:"Formation", en:"Education"},
   "edu.title": {fr:"Éducation & certifications", en:"Education & certifications"},
+  "edu.certSubhead": {fr:"Certifications", en:"Certifications"},
   "focus.eyebrow": {fr:"Axes de travail", en:"Focus areas"},
-  "focus.title": {fr:"IA générative, Copilot 365 & agents", en:"Generative AI, Copilot 365 & agents"},
-  "focus.sub": {fr:"Le fil rouge de mon virage stratégique vers l'IA appliquée à l'entreprise.", en:"The throughline of my strategic pivot toward applied enterprise AI."},
+  "focus.title": {fr:"Agents IA, data & automatisation", en:"AI agents, data & automation"},
+  "focus.sub": {fr:"Des projets concrets, du prototype d'agent au tableau de bord, qui incarnent mon virage vers l'IA appliquée.", en:"Hands-on projects, from agent prototypes to dashboards, that embody my pivot toward applied AI."},
   "lang.eyebrow": {fr:"Langues", en:"Languages"},
   "lang.title": {fr:"Réserve de marche linguistique", en:"Language power reserve"},
   "beyond.eyebrow": {fr:"Au-delà du travail", en:"Beyond work"},
@@ -563,14 +599,15 @@ const DICT = {
   "contact.title": {fr:"Parlons de votre projet IA", en:"Let's talk about your AI project"},
   "contact.email": {fr:"Écrire un email", en:"Send an email"},
   "contact.linkedin": {fr:"LinkedIn", en:"LinkedIn"},
+  "contact.github": {fr:"GitHub", en:"GitHub"},
   "footer.note": {fr:"Paris, France", en:"Paris, France"},
   "chat.title": {fr:"FAQ — Jad", en:"FAQ — Jad"},
   "chat.placeholder": {fr:"Pose ta question…", en:"Ask a question…"}
 };
 
 const heroTitle = {
-  fr: 'Jad — passerelle entre le <em>business</em> et l\'<em>IA</em>',
-  en: 'Jad — bridging <em>business</em> and <em>AI</em>'
+  fr: 'Jad — passerelle entre le <em>business</em> et la <em>data/IA</em>',
+  en: 'Jad — bridging <em>business</em> and <em>data/AI</em>'
 };
 
 let currentLang = 'fr';
@@ -592,11 +629,13 @@ function applyLang(lang){
     if(key === 'hero.title') el.innerHTML = heroTitle[lang];
   });
   document.getElementById('langToggle').textContent = lang === 'fr' ? 'EN' : 'FR';
-  renderSkills(); renderTimeline(); renderEdu(); renderFocus(); renderLang(); renderBeyond();
+  renderSkills(); renderTimeline(); renderEdu(); renderCerts(); renderFocus(); renderLang(); renderBeyond();
 }
 
 document.getElementById('langToggle').addEventListener('click', ()=>{
-  applyLang(currentLang === 'fr' ? 'en' : 'fr');
+  const next = currentLang === 'fr' ? 'en' : 'fr';
+  applyLang(next);
+  try { localStorage.setItem('jad-portfolio-lang', next); } catch(e) {}
 });
 
 /* ============================================================
@@ -624,9 +663,9 @@ const SKILLS = [
     en:{title:"Luxury Universe", desc:"Horology, fashion, Inside LVMH 2024 certification, modeling experience."},
     level:75 },
   { angle:300,
-    fr:{title:"Outils & Data", desc:"Copilot Studio, notions Power BI, structuration et lecture de données."},
-    en:{title:"Tools & Data", desc:"Copilot Studio, Power BI basics, data structuring and reading."},
-    level:70 },
+    fr:{title:"Data & IA appliquée", desc:"Python (bases), SQL, Power BI / Looker Studio, prototypage d'agents IA (Copilot Studio)."},
+    en:{title:"Applied Data & AI", desc:"Python (basics), SQL, Power BI / Looker Studio, AI agent prototyping (Copilot Studio)."},
+    level:62 },
 ];
 
 function polar(angle, r, c){
@@ -673,18 +712,22 @@ function renderSkills(){
 }
 
 const EXPERIENCE = [
-  { meta:{fr:"2024 — 2025", en:"2024 — 2025"},
-    role:"Links Consultant",
-    fr:{title:"Business Developer — Data & IA", desc:"Vente en B2B de solutions data et IA. Conception d'agents dans Copilot Studio pour des cas d'usage clients. Rôle de passerelle entre besoins métier et solutions techniques."},
-    en:{title:"Business Developer — Data & AI", desc:"B2B sales of data and AI solutions. Built agents in Copilot Studio for client use cases. Acted as the bridge between business needs and technical solutions."} },
-  { meta:{fr:"2023", en:"2023"},
-    role:"SAGE Automotive Interiors",
-    fr:{title:"Analyste financier & coûts", desc:"Analyse des coûts de production, reporting financier, appui à la prise de décision opérationnelle."},
-    en:{title:"Financial & Cost Analyst", desc:"Production cost analysis, financial reporting, support for operational decision-making."} },
-  { meta:{fr:"2022", en:"2022"},
-    role:"Centrale Intersport France",
-    fr:{title:"Category Manager", desc:"Gestion de catégorie produit, analyse des ventes, relation avec les fournisseurs. Premier contact avec les limites de l'analyse business sans outils IA."},
-    en:{title:"Category Manager", desc:"Product category management, sales analysis, supplier relations. First encounter with the limits of business analysis without AI tooling."} },
+  { meta:{fr:"Janv. — avril 2026", en:"Jan — Apr 2026"},
+    role:"SAGE Automotive Interiors · Rabat, Maroc",
+    fr:{title:"Assistant Finance d'entreprise — Stage", desc:"Analyse de données opérationnelles (Excel avancé : TCD, Power Query ; Microsoft Copilot) pour les reportings de gestion. Suivi budgétaire mensuel : identification et formalisation des écarts budget vs réalisé."},
+    en:{title:"Corporate Finance Assistant — Internship", desc:"Analyzed operational data (advanced Excel: pivot tables, Power Query; Microsoft Copilot) to feed management reporting. Monthly budget tracking: identifying and formalizing budget-vs-actual variances."} },
+  { meta:{fr:"Sept. 2023 — nov. 2025", en:"Sep 2023 — Nov 2025"},
+    role:"Centrale Intersport France · Paris",
+    fr:{title:"Category Manager Fitness & Textile", desc:"Pilotage de la performance catégorie sous Power BI (+100 benchmarks et indicateurs clés). Gestion du pricing et des promotions avec plus de 20 fournisseurs internationaux (Nike, Adidas, Skechers, Fila…)."},
+    en:{title:"Category Manager, Fitness & Textile", desc:"Drove category performance in Power BI (100+ benchmarks and KPIs). Managed pricing and promotions with 20+ international suppliers (Nike, Adidas, Skechers, Fila…)."} },
+  { meta:{fr:"Oct. 2023 — avril 2025", en:"Oct 2023 — Apr 2025"},
+    role:"Avant-Garde · Grenoble",
+    fr:{title:"Content Lead (CDD temps partiel)", desc:"Pilotage de la stratégie éditoriale du blog et du magazine de l'école ; production et supervision de contenus mode, dans la continuité des codes du luxe."},
+    en:{title:"Content Lead (part-time)", desc:"Drove the editorial strategy of the school's blog and magazine; produced and supervised fashion content inspired by luxury codes."} },
+  { meta:{fr:"Janv. — avril 2023", en:"Jan — Apr 2023"},
+    role:"Links Consultant · Lille",
+    fr:{title:"Business Developer & Consultant Stratégie Digitale", desc:"Accompagnement de PME dans leur transformation digitale : diagnostics (Google Analytics / Search Console), optimisation SEO, prospection et vente de solutions data & IA. Première expérience professionnelle en France."},
+    en:{title:"Business Developer & Digital Strategy Consultant", desc:"Supported SMEs through digital transformation: diagnostics (Google Analytics / Search Console), SEO optimization, prospecting and selling data & AI solutions. First professional experience in France."} },
 ];
 
 function renderTimeline(){
@@ -702,18 +745,35 @@ function renderTimeline(){
 }
 
 const EDUCATION = [
-  { meta:{fr:"Dès sept. 2026 · Alternance", en:"From Sep 2026 · Work-study"},
+  { meta:{fr:"Depuis oct. 2026", en:"Since Oct 2026"},
     school:"Aivancity, Paris-Villejuif",
-    fr:{desc:"MSc AI for Business — un jour de cours par semaine en alternance."},
-    en:{desc:"MSc AI for Business — one day of classes per week, work-study rhythm."} },
-  { meta:{fr:"Mastère Spécialisé", en:"Mastère Spécialisé"},
+    fr:{desc:"MSc AI for Business — Business Intelligence (SQL, Power BI), statistiques, algèbre linéaire, IA générative. Projet de groupe « Clinique de l'IA/Data » (automatisation des CV, RH)."},
+    en:{desc:"MSc AI for Business — Business Intelligence (SQL, Power BI), statistics, linear algebra, generative AI. Group project “Clinique de l'IA/Data” (CV automation, HR)."} },
+  { meta:{fr:"2022 — 2025 · Mastère Spécialisé", en:"2022 — 2025 · Mastère Spécialisé"},
     school:"Grenoble École de Management",
-    fr:{desc:"Technologies d'Innovation."},
-    en:{desc:"Innovation Technologies."} },
-  { meta:{fr:"Programme Grande École", en:"Grande École Program"},
-    school:"Grenoble École de Management",
-    fr:{desc:"English Track — Bac+6."},
-    en:{desc:"English Track — 6-year postgraduate degree."} },
+    fr:{desc:"Technologies d'Innovation — pilotage de projets technologiques, transformation digitale, stratégie d'innovation."},
+    en:{desc:"Innovation Technologies — technology project management, digital transformation, innovation strategy."} },
+  { meta:{fr:"2022 — 2025 · Licence", en:"2022 — 2025 · Bachelor's"},
+    school:"SKEMA Business School",
+    fr:{desc:"Licence Économie & Gestion — finance, analyse financière, marketing, statistiques, systèmes d'information."},
+    en:{desc:"Bachelor's in Economics & Management — finance, financial analysis, marketing, statistics, information systems."} },
+  { meta:{fr:"2020 — 2022 · Classes préparatoires", en:"2020 — 2022 · Prep school"},
+    school:"Lycée Gaston Berger, Lille",
+    fr:{desc:"Classes préparatoires économiques & commerciales, à son arrivée en France."},
+    en:{desc:"Economics & business preparatory classes, following his arrival in France."} },
+];
+
+const CERTIFICATIONS = [
+  { meta:{fr:"2026 · Google", en:"2026 · Google"}, name:"Google AI Essentials",
+    fr:{desc:"Spécialisation sur les fondamentaux de l'IA appliquée."}, en:{desc:"Specialization on applied AI fundamentals."} },
+  { meta:{fr:"2026 · Google", en:"2026 · Google"}, name:"Certificat professionnel Google AI",
+    fr:{desc:"Certification professionnelle Google sur l'IA."}, en:{desc:"Google professional certificate on AI."} },
+  { meta:{fr:"En cours · IBM", en:"In progress · IBM"}, name:"IBM Generative AI Engineering",
+    fr:{desc:"Module « Introduction to AI » — 8/16 modules complétés."}, en:{desc:"“Introduction to AI” module — 8/16 modules completed."} },
+  { meta:{fr:"TOSA · Office 365", en:"TOSA · Office 365"}, name:"TOSA Excel & PowerPoint",
+    fr:{desc:"Traitement et visualisation des données."}, en:{desc:"Data processing and visualization."} },
+  { meta:{fr:"880/990", en:"880/990"}, name:"TOEIC",
+    fr:{desc:"Anglais — niveau C1."}, en:{desc:"English — C1 level."} },
 ];
 
 function renderEdu(){
@@ -727,14 +787,31 @@ function renderEdu(){
   });
 }
 
+function renderCerts(){
+  const wrap = document.getElementById('certGrid');
+  wrap.innerHTML = '';
+  CERTIFICATIONS.forEach(c=>{
+    const d = document.createElement('div');
+    d.className = 'edu-card';
+    d.innerHTML = `<div class="meta">${c.meta[currentLang]}</div><h3>${c.name}</h3><p>${c[currentLang].desc}</p>`;
+    wrap.appendChild(d);
+  });
+}
+
 const FOCUS = [
-  { fr:{title:"Agents Copilot Studio", desc:"Conception d'agents pour des cas d'usage métier concrets : automatisation de tâches, assistance commerciale, structuration de données."}, tags:["Copilot Studio","Agents IA"] },
-  { fr:{title:"Stratégie d'adoption IA", desc:"Méthodologie de déploiement et de change management pour l'adoption de Copilot 365 à grande échelle en entreprise."}, tags:["Copilot 365","Change Management"],
-    en:{title:"AI Adoption Strategy", desc:"Deployment and change-management methodology for large-scale enterprise Copilot 365 adoption."} },
-  { fr:{title:"Passerelle Business ↔ Tech", desc:"Traduire les besoins métier en solutions IA concrètes, sans jargon technique inutile — mon positionnement central."}, tags:["Business Analysis","IA Générative"],
-    en:{title:"Business ↔ Tech Bridge", desc:"Translating business needs into concrete AI solutions, without unnecessary technical jargon — my core positioning."} },
+  { fr:{title:"Talent & Adoption Copilot", desc:"Prototype d'agent IA (Microsoft Copilot Studio) : base RH conversationnelle (congés, onboarding, formation) couplée à un module de détection des tâches répétitives et de recommandation d'automatisation."},
+    en:{title:"Talent & Adoption Copilot", desc:"AI agent prototype (Microsoft Copilot Studio): a conversational HR base (leave, onboarding, training) paired with a module that flags repetitive tasks and suggests automation."},
+    tags:["Copilot Studio","Agent IA"] },
+  { fr:{title:"Clinique de l'IA/Data — Aivancity", desc:"Projet de groupe du MSc AI for Business autour de l'automatisation des CV (volet RH) : collecte de données web (scraping) de job boards, suivi des tâches sous Jira."},
+    en:{title:"Clinique de l'IA/Data — Aivancity", desc:"MSc AI for Business group project on CV automation (HR track): web scraping of job boards, task tracking in Jira."},
+    tags:["Scraping","Jira"] },
+  { fr:{title:"Mini-projet Business Intelligence", desc:"Modélisation d'une base de données et construction d'un tableau de bord (SQLite, Looker Studio) à partir de données métier ; rédaction de requêtes SQL."},
+    en:{title:"Business Intelligence mini-project", desc:"Data modeling and dashboard build (SQLite, Looker Studio) from real business data; wrote the underlying SQL queries."},
+    tags:["SQL","Looker Studio"] },
+  { fr:{title:"Prototype no-code — Base44", desc:"Conception et développement d'une application fonctionnelle sans code pour valider un cas d'usage métier."},
+    en:{title:"No-code prototype — Base44", desc:"Designed and built a working no-code application to validate a business use case."},
+    tags:["No-code","Base44"] },
 ];
-FOCUS[0].en = {title:"Copilot Studio Agents", desc:"Designing agents for real business use cases: task automation, sales assistance, data structuring."};
 
 function renderFocus(){
   const wrap = document.getElementById('focusGrid');
@@ -751,7 +828,7 @@ function renderFocus(){
 const LANGS = [
   { name:"Français", level:100, sub:{fr:"Langue maternelle", en:"Native"} },
   { name:"English", level:88, sub:{fr:"C1 · TOEIC 880+", en:"C1 · TOEIC 880+"} },
-  { name:"العربية", level:100, sub:{fr:"Langue maternelle", en:"Native"} },
+  { name:"العربية", level:92, sub:{fr:"Courant", en:"Fluent"} },
   { name:"Español", level:65, sub:{fr:"Niveau B2", en:"B2 level"} },
 ];
 
@@ -779,7 +856,7 @@ function renderLang(){
 const BEYOND = [
   { mark:"✦", fr:{title:"Inside LVMH 2024", desc:"Certification sur l'univers et les codes du luxe."}, en:{title:"Inside LVMH 2024", desc:"Certification on the codes and culture of luxury."} },
   { mark:"✦", fr:{title:"Horlogerie & mode", desc:"Passion pour l'univers du luxe, expérience en mannequinat et représentation de marque."}, en:{title:"Horology & fashion", desc:"Passion for the luxury world, modeling and brand representation experience."} },
-  { mark:"✦", fr:{title:"Bénévolat APAJH", desc:"Accompagnement de personnes en situation de handicap via des missions de mécénat de compétences."}, en:{title:"APAJH volunteering", desc:"Supporting people with disabilities through skills-based volunteering."} },
+  { mark:"✦", fr:{title:"Bénévolat APAJH du Nord", desc:"Encadrement de séjours spécialisés pour personnes en situation de handicap (2024)."}, en:{title:"APAJH du Nord volunteering", desc:"Led specialized stays for people with disabilities (2024)."} },
   { mark:"✦", fr:{title:"Discipline sportive", desc:"Pratique sportive régulière, en parallèle des études et du travail."}, en:{title:"Sporting discipline", desc:"Consistent sports practice alongside studies and work."} },
 ];
 
@@ -799,9 +876,13 @@ function renderBeyond(){
    ============================================================ */
 document.getElementById('navToggle').addEventListener('click', ()=>{
   document.getElementById('navList').classList.toggle('open');
+  document.getElementById('navToggle').classList.toggle('open');
 });
 document.querySelectorAll('#navList a').forEach(a=>{
-  a.addEventListener('click', ()=> document.getElementById('navList').classList.remove('open'));
+  a.addEventListener('click', ()=> {
+    document.getElementById('navList').classList.remove('open');
+    document.getElementById('navToggle').classList.remove('open');
+  });
 });
 
 /* ============================================================
@@ -899,7 +980,13 @@ function sendChat(){
 /* ============================================================
    INIT
    ============================================================ */
-applyLang('fr');
+let initialLang = 'fr';
+try {
+  const saved = localStorage.getItem('jad-portfolio-lang');
+  if (saved === 'fr' || saved === 'en') initialLang = saved;
+  else if (navigator.language && navigator.language.toLowerCase().startsWith('en')) initialLang = 'en';
+} catch(e) {}
+applyLang(initialLang);
 </script>
 </body>
 </html>
