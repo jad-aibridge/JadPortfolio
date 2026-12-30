@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinique CV — Screening RH assisté, par Jad Sayadi</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+<style>
+  :root{
+    --ink:#10151c; --ink-2:#171f29; --ink-line:rgba(255,255,255,0.10);
+    --paper:#EEF0EA; --paper-2:#E3E6DC;
+    --text-1:#14181d; --text-2:#5b6168;
+    --text-on-ink:#eef1f4; --text-on-ink-2:#9aa4ad;
+    --gold:#c9972b; --teal:#1f7a6c;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text-1);background:var(--paper);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}}
+
+  .hero{background:radial-gradient(ellipse 900px 500px at 15% -10%, #1a2330 0%, var(--ink) 55%);color:var(--text-on-ink);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:28px 48px;max-width:1280px;margin:0 auto;}
+  .brand{font-weight:600;font-size:19px;}
+  .nav-note{font-size:14px;color:var(--text-on-ink-2);}
+  .hero-inner{max-width:1280px;margin:0 auto;padding:16px 48px 72px;}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;letter-spacing:-0.02em;max-width:18ch;margin:40px 0 20px;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{font-size:17.5px;line-height:1.6;color:var(--text-on-ink-2);max-width:60ch;margin:0;}
+  .engine-status{
+    display:inline-flex;align-items:center;gap:9px;margin-top:28px;
+    font-size:13.5px;color:var(--text-on-ink-2);
+    border:1px solid var(--ink-line);padding:9px 16px;border-radius:999px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#f2a600;flex-shrink:0;}
+  .dot.ok{background:#00b894;}
+  .dot.fallback{background:#f47230;}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:64px 48px 100px;}
+  .section-head{max-width:70ch;margin-bottom:40px;}
+  .section-head h2{font-size:27px;margin:0 0 12px;}
+  .section-head p{font-size:15.5px;color:var(--text-2);line-height:1.6;margin:0;}
+
+  .panel{background:#fff;border:1px solid rgba(20,24,29,0.08);border-radius:18px;padding:32px;}
+  .job-box label{font-size:13px;font-weight:600;color:var(--text-2);display:block;margin-bottom:8px;}
+  textarea{
+    width:100%;border:1px solid rgba(20,24,29,0.14);border-radius:10px;
+    padding:14px 16px;font-size:14.5px;font-family:'Inter',sans-serif;resize:vertical;
+    background:var(--paper);
+  }
+  #jobDesc{min-height:90px;margin-bottom:24px;}
+  .run-btn{
+    background:var(--ink);color:#fff;border:none;border-radius:10px;
+    padding:13px 26px;font-weight:600;font-size:14.5px;cursor:pointer;margin-bottom:8px;
+  }
+  .run-btn:hover{background:var(--ink-2);}
+  .run-btn:disabled{opacity:0.5;cursor:wait;}
+
+  .candidates{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px;}
+  .cand{border:1px solid rgba(20,24,29,0.1);border-radius:14px;padding:20px;}
+  .cand-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .cand-head h3{font-size:15.5px;margin:0;}
+  .cand textarea{min-height:70px;font-size:13px;margin-bottom:12px;}
+  .score-row{display:flex;align-items:center;gap:12px;}
+  .score-bar{flex:1;height:8px;border-radius:999px;background:var(--paper-2);overflow:hidden;}
+  .score-bar-fill{height:100%;border-radius:999px;background:var(--s3);width:0%;transition:width .5s ease;}
+  .score-num{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;width:44px;text-align:right;}
+  .matched{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .matched span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--text-2);}
+  .matched span.hit{background:#dff3ec;color:var(--teal);}
+
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:8px;}
+  .how-item .how-n{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;text-align:center;line-height:28px;margin-bottom:12px;font-family:'Space Grotesk',sans-serif;}
+  .how-item h3{font-size:15.5px;margin:0 0 8px;}
+  .how-item p{font-size:14px;color:var(--text-2);line-height:1.6;margin:0;}
+  .note{font-size:13px;color:var(--text-2);margin-top:28px;border-top:1px solid var(--paper-2);padding-top:20px;}
+
+  footer{background:var(--ink);color:var(--text-on-ink-2);padding:36px 48px;font-size:14px;}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer a{color:var(--text-on-ink);text-decoration:underline;}
+
+  @media (max-width:860px){
+    .nav{padding:22px 24px;} .hero-inner{padding:8px 24px 56px;} .wrap{padding:48px 24px 72px;}
+    .candidates{grid-template-columns:1fr;} .how-grid{grid-template-columns:1fr;} .panel{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <nav class="nav">
+    <span class="brand">Clinique CV</span>
+    <span class="nav-note">Prototype — Jad Sayadi</span>
+  </nav>
+  <div class="hero-inner">
+    <h1>Un moteur de <em>matching RH</em> qui tourne en Python — dans votre navigateur.</h1>
+    <p>Prototype personnel construit en écho à mon projet de groupe « Clinique IA/Data » à Aivancity (sélection de CV pour les équipes RH). Le scoring s'exécute réellement en Python, via WebAssembly (Pyodide) — pas de serveur, pas de simulation.</p>
+    <div class="engine-status" id="engineStatus"><span class="dot" id="engineDot"></span><span id="engineLabel">Chargement du moteur Python…</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="section-head">
+    <h2>Testez-le</h2>
+    <p>Une offre d'emploi et 4 profils fictifs (données de démonstration). Modifiez les textes si vous voulez, puis relancez l'analyse — le score est recalculé en direct.</p>
+  </div>
+
+  <div class="panel">
+    <div class="job-box">
+      <label>Offre d'emploi</label>
+      <textarea id="jobDesc">Data Business Analyst — PME. Vous maîtrisez Power BI et SQL pour construire des tableaux de bord. Une appétence pour l'IA générative et l'automatisation est un plus. Anglais professionnel requis. Autonomie et sens du business attendus.</textarea>
+    </div>
+    <button class="run-btn" id="runBtn" disabled>Analyser les candidats</button>
+
+    <div class="candidates" id="candidates"></div>
+  </div>
+
+  <div class="section-head" style="margin-top:72px;">
+    <h2>Comment c'est construit</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-item">
+      <span class="how-n">1</span>
+      <h3>Un vrai interpréteur Python</h3>
+      <p>Pyodide compile CPython en WebAssembly : le script de scoring ci-dessous s'exécute mot pour mot dans l'onglet, sans appel serveur.</p>
+    </div>
+    <div class="how-item">
+      <span class="how-n">2</span>
+      <h3>Le scoring</h3>
+      <p>Extraction d'un vocabulaire de compétences par offre et par CV (normalisation, regex), puis score = recouvrement pondéré entre les deux ensembles.</p>
+    </div>
+    <div class="how-item">
+      <span class="how-n">3</span>
+      <h3>Un repli assumé</h3>
+      <p>Si le navigateur ne peut pas charger Pyodide (réseau lent, restriction), la même logique tourne en JavaScript pur — l'outil reste utilisable.</p>
+    </div>
+  </div>
+  <p class="note">Candidats et offre : données fictives, à but de démonstration uniquement.</p>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>Jad Sayadi · MSc AI for Business, Aivancity</span>
+    <a href="mailto:jadsayadi2002@gmail.com">jadsayadi2002@gmail.com</a>
+  </div>
+</footer>
+
+<script id="pyEngine" type="text/plain">
+import re
+
+SKILLS = [
+    "power bi","sql","python","ia generative","intelligence artificielle",
+    "anglais","analyse de donnees","excel","marketing digital",
+    "reseaux sociaux","machine learning","data science","automatisation",
+    "prompt engineering","gestion de projet","autonomie","business"
+]
+
+def normalize(text):
+    text = text.lower()
+    repl = {"é":"e","è":"e","ê":"e","à":"a","â":"a","ô":"o","î":"i","ï":"i","ù":"u","û":"u","ç":"c"}
+    for a,b in repl.items():
+        text = text.replace(a,b)
+    text = re.sub(r"[^a-z0-9\s]", " ", text)
+    return text
+
+def extract_skills(text):
+    norm = normalize(text)
+    return set(s for s in SKILLS if s in norm)
+
+def score(job_text, cv_text):
+    job_skills = extract_skills(job_text)
+    cv_skills = extract_skills(cv_text)
+    if not job_skills:
+        return 0, []
+    matched = sorted(job_skills & cv_skills)
+    pct = round(len(matched) / len(job_skills) * 100)
+    return pct, matched
+
+job = JOB_TEXT
+cv = CV_TEXT
+score(job, cv)
+</script>
+
+<script>
+const candidates = [
+  { name: "Candidat A", text: "Data Business Analyst junior, 2 ans d'expérience. Maîtrise Power BI, SQL et Excel pour l'analyse de données. Anglais courant, quelques bases en prompt engineering et IA générative." },
+  { name: "Candidat B", text: "Chargé de reporting. Bon niveau Excel, notions de SQL. Sensibilité business et gestion de projet, anglais scolaire." },
+  { name: "Candidat C", text: "Chargé de communication digitale. Expertise marketing digital et réseaux sociaux, créateur de contenu. Pas d'expérience en data." },
+  { name: "Candidat D", text: "Data scientist. Python, machine learning, data science avancée. Peu d'expérience Power BI, anglais professionnel." }
+];
+
+const SKILLS_JS = ["power bi","sql","python","ia generative","intelligence artificielle","anglais","analyse de donnees","excel","marketing digital","reseaux sociaux","machine learning","data science","automatisation","prompt engineering","gestion de projet","autonomie","business"];
+function normalizeJS(text){
+  let t = text.toLowerCase();
+  const repl = {"é":"e","è":"e","ê":"e","à":"a","â":"a","ô":"o","î":"i","ï":"i","ù":"u","û":"u","ç":"c"};
+  for(const k in repl) t = t.split(k).join(repl[k]);
+  return t.replace(/[^a-z0-9\s]/g," ");
+}
+function extractSkillsJS(text){
+  const norm = normalizeJS(text);
+  return new Set(SKILLS_JS.filter(s=> norm.includes(s)));
+}
+function scoreJS(jobText, cvText){
+  const jobSkills = extractSkillsJS(jobText);
+  const cvSkills = extractSkillsJS(cvText);
+  if(jobSkills.size===0) return [0, []];
+  const matched = [...jobSkills].filter(s=> cvSkills.has(s)).sort();
+  const pct = Math.round(matched.length / jobSkills.size * 100);
+  return [pct, matched];
+}
+
+const candWrap = document.getElementById('candidates');
+candidates.forEach((c, i)=>{
+  const div = document.createElement('div');
+  div.className = 'cand';
+  div.innerHTML = `
+    <div class="cand-head"><h3>${c.name}</h3></div>
+    <textarea id="cv-${i}">${c.text}</textarea>
+    <div class="score-row">
+      <div class="score-bar"><div class="score-bar-fill" id="bar-${i}"></div></div>
+      <div class="score-num" id="num-${i}">—</div>
+    </div>
+    <div class="matched" id="matched-${i}"></div>
+  `;
+  candWrap.appendChild(div);
+});
+
+let pyodideReady = null;
+let usingPython = false;
+const statusDot = document.getElementById('engineDot');
+const statusLabel = document.getElementById('engineLabel');
+const runBtn = document.getElementById('runBtn');
+const PY_CODE = document.getElementById('pyEngine').textContent;
+
+async function initPyodide(){
+  try{
+    const timeout = new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), 6000));
+    const py = await Promise.race([loadPyodide(), timeout]);
+    pyodideReady = py;
+    usingPython = true;
+    statusDot.className = 'dot ok';
+    statusLabel.textContent = 'Moteur Python (Pyodide) chargé — scoring exécuté en WebAssembly';
+  }catch(e){
+    usingPython = false;
+    statusDot.className = 'dot fallback';
+    statusLabel.textContent = 'Pyodide indisponible ici — repli sur le moteur JavaScript équivalent';
+  }
+  runBtn.disabled = false;
+}
+initPyodide();
+
+async function computeScore(jobText, cvText){
+  if(usingPython && pyodideReady){
+    try{
+      pyodideReady.globals.set('JOB_TEXT', jobText);
+      pyodideReady.globals.set('CV_TEXT', cvText);
+      const result = pyodideReady.runPython(PY_CODE);
+      const [pct, matched] = result.toJs();
+      return [pct, matched];
+    }catch(e){
+      return scoreJS(jobText, cvText);
+    }
+  }
+  return scoreJS(jobText, cvText);
+}
+
+runBtn.addEventListener('click', async ()=>{
+  runBtn.disabled = true;
+  runBtn.textContent = 'Analyse en cours…';
+  const jobText = document.getElementById('jobDesc').value;
+  for(let i=0;i<candidates.length;i++){
+    const cvText = document.getElementById('cv-'+i).value;
+    const [pct, matched] = await computeScore(jobText, cvText);
+    document.getElementById('bar-'+i).style.width = pct + '%';
+    document.getElementById('bar-'+i).style.background = pct >= 60 ? '#00b894' : (pct >= 35 ? '#f2a600' : '#f47230');
+    document.getElementById('num-'+i).textContent = pct + '%';
+    const matchedWrap = document.getElementById('matched-'+i);
+    matchedWrap.innerHTML = '';
+    const jobSkillsAll = (usingPython ? SKILLS_JS : SKILLS_JS); // display vocabulary reference
+    matched.forEach(s=>{
+      const span = document.createElement('span');
+      span.className = 'hit';
+      span.textContent = s;
+      matchedWrap.appendChild(span);
+    });
+  }
+  runBtn.disabled = false;
+  runBtn.textContent = 'Analyser les candidats';
+});
+</script>
+
+</body>
+</html>

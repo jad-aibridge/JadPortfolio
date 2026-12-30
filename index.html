@@ -1,992 +1,491 @@
 <!DOCTYPE html>
-<html lang="fr" data-lang="fr">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jad Sayadi · Business × Data × IA</title>
-<meta name="description" content="Portfolio de Jad Sayadi — profil hybride business & data/IA : category management, finance d'entreprise, MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
+<title>Jad Sayadi — Business-to-AI Bridge</title>
+<meta name="description" content="Jad Sayadi — profil hybride Business, Data & IA (MSc AI for Business, Aivancity). Prototypes fonctionnels, CV à jour et veille IA 2026-2027.">
 <link rel="canonical" href="https://jad-aibridge.github.io/JadPortfolio/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1116'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23C9A24B' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Jad Sayadi · Business × Data × IA">
-<meta property="og:description" content="Profil hybride business & data/IA — category management, finance d'entreprise, MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jad Sayadi — Business-to-AI Bridge">
+<meta property="og:description" content="Profil hybride Business, Data & IA. Prototypes fonctionnels (Python, Copilot Studio), CV à jour et veille IA 2026-2027.">
 <meta property="og:url" content="https://jad-aibridge.github.io/JadPortfolio/">
-<meta property="og:image" content="https://jad-aibridge.github.io/JadPortfolio/assets/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jad Sayadi · Business × Data × IA">
-<meta name="twitter:description" content="Profil hybride business & data/IA — MSc AI for Business à Aivancity, projets concrets (BI, agents IA, data).">
-<meta name="twitter:image" content="https://jad-aibridge.github.io/JadPortfolio/assets/og-cover.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jad Sayadi",
-  "url": "https://jad-aibridge.github.io/JadPortfolio/",
-  "email": "mailto:jadsayadi2002@gmail.com",
-  "sameAs": ["https://www.linkedin.com/in/jadsayadi/", "https://github.com/jad-aibridge"],
-  "jobTitle": "MSc AI for Business student",
-  "alumniOf": ["Aivancity", "Grenoble École de Management", "SKEMA Business School"],
-  "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}
-}
-</script>
+<meta property="og:image" content="https://jad-aibridge.github.io/JadPortfolio/assets/jad-avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
 <style>
-  /* ============ CONFIG VISUELLE ============ */
   :root{
-    --bg:#0E1116;
-    --bg-alt:#141A22;
-    --panel:#1A212B;
-    --panel-line: rgba(237,232,221,.10);
-    --ivory:#EDE8DD;
-    --ivory-dim:#B7B1A3;
-    --gold:#C9A24B;
-    --gold-2:#E9CE86;
-    --teal:#5FB6AE;
-    --steel:#7C8492;
-    --danger-space: 96px;
-    --font-display:'Fraunces', serif;
-    --font-body:'Sora', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
+    --ink:#10151c;
+    --ink-2:#171f29;
+    --ink-line:rgba(255,255,255,0.10);
+    --paper:#EEF0EA;
+    --paper-2:#E3E6DC;
+    --text-1:#14181d;
+    --text-2:#5b6168;
+    --text-on-ink:#eef1f4;
+    --text-on-ink-2:#9aa4ad;
+    --gold:#c9972b;
+    --teal:#1f7a6c;
+    --card-bg:#ffffff;
+    --card-border:rgba(20,24,29,0.08);
+    --surface-2:#e7e5df;
+    --dot-color:#c7c4bb;
   }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
+  html[data-theme="dark"]{
+    --paper:#0d1116;
+    --paper-2:#171c22;
+    --text-1:#e8ebee;
+    --text-2:#8d95a0;
+    --card-bg:#151a20;
+    --card-border:rgba(255,255,255,0.08);
+    --surface-2:#1d242c;
+    --dot-color:#3a424b;
+  }
+  *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--bg);
-    color:var(--ivory);
-    font-family:var(--font-body);
-    line-height:1.6;
-    overflow-x:hidden;
+    margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--text-1);background:var(--paper);-webkit-font-smoothing:antialiased;
+    transition:background-color .3s ease, color .3s ease;
   }
-  a{color:inherit; text-decoration:none;}
-  ul{list-style:none;}
-  img{max-width:100%; display:block;}
-  section{padding: var(--danger-space) 6vw;}
-  h1,h2,h3{font-family:var(--font-display); font-weight:500; letter-spacing:.01em;}
-  .eyebrow{
-    font-family:var(--font-mono);
-    text-transform:uppercase;
-    letter-spacing:.18em;
-    font-size:.72rem;
-    color:var(--gold);
-    display:flex;
-    align-items:center;
-    gap:.6em;
-    margin-bottom:1.1em;
-  }
-  .eyebrow::before{
-    content:"";
-    width:26px; height:1px;
-    background:var(--gold);
-    display:inline-block;
-  }
-  .section-head{max-width:640px; margin-bottom:3rem;}
-  .section-head h2{font-size:clamp(1.8rem, 3vw, 2.6rem); margin-bottom:.6rem;}
-  .section-head p{color:var(--ivory-dim); font-size:1rem;}
-  .container{max-width:1180px; margin:0 auto;}
+  h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;}
+  a{color:inherit;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important;}}
 
-  ::selection{background:var(--gold); color:var(--bg);}
+  .theme-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--ink-line);background:transparent;color:var(--text-on-ink);
+    cursor:pointer;margin-left:20px;flex-shrink:0;
+  }
+  .theme-toggle:hover{background:var(--ink-2);}
+  .theme-toggle svg{width:17px;height:17px;}
+  .theme-toggle .ic-moon{display:none;}
+  html[data-theme="dark"] .theme-toggle .ic-sun{display:none;}
+  html[data-theme="dark"] .theme-toggle .ic-moon{display:block;}
 
-  /* ============ NAV ============ */
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 1.1rem 6vw;
-    background:rgba(14,17,22,.72);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--panel-line);
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:28px 48px;max-width:1180px;margin:0 auto;}
+  .brand{font-weight:600;font-size:19px;color:var(--text-on-ink);}
+  .nav-right{display:flex;align-items:center;}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;}
+  .nav-links a{text-decoration:none;color:var(--text-on-ink-2);}
+  .nav-links a:hover{color:var(--text-on-ink);}
+
+  .hero{background:radial-gradient(ellipse 900px 520px at 85% -10%, #1a2330 0%, var(--ink) 55%);color:var(--text-on-ink);}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:16px 48px 88px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+  .avatar{
+    width:168px;height:168px;border-radius:50%;
+    background:linear-gradient(145deg,#1d2733,#141a22);
+    border:1px solid var(--ink-line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:600;color:var(--gold);
+    flex-shrink:0;overflow:hidden;
   }
-  .logo{
-    font-family:var(--font-display);
-    font-size:1.25rem;
-    letter-spacing:.03em;
-    display:flex; align-items:center; gap:.5rem;
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .eyebrow{font-size:14px;color:var(--gold);margin-bottom:18px;}
+  .hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 20px;max-width:16ch;}
+  .hero p{font-size:18px;line-height:1.6;color:var(--text-on-ink-2);max-width:54ch;margin:0 0 32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;}
+  .btn-primary{background:var(--gold);color:#1a1200;}
+  .btn-primary:hover{background:#dcab45;}
+  .btn-ghost{border-color:var(--ink-line);color:var(--text-on-ink);}
+  .btn-ghost:hover{background:var(--ink-2);}
+
+  section{max-width:1180px;margin:0 auto;padding:80px 48px;}
+  .section-head{max-width:60ch;margin-bottom:44px;}
+  .section-head h2{font-size:28px;margin:0 0 12px;letter-spacing:-0.01em;}
+  .section-head p{font-size:15.5px;color:var(--text-2);line-height:1.6;margin:0;}
+
+  .project-feature{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:var(--ink);color:var(--text-on-ink);border-radius:20px;overflow:hidden;
   }
-  .logo span{color:var(--gold);}
-  nav ul{display:flex; gap:2rem; font-size:.86rem;}
-  nav ul li a{
-    position:relative; padding-bottom:4px; color:var(--ivory-dim);
-    transition:color .25s;
+  .project-feature .pf-text{padding:48px;}
+  .project-feature .pf-visual{
+    background:linear-gradient(160deg,#1a2330,#10151c);
+    padding:48px;display:flex;flex-direction:column;justify-content:center;
+    border-left:1px solid var(--ink-line);
   }
-  nav ul li a:hover{color:var(--ivory);}
-  nav ul li a::after{
-    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
-    background:var(--gold); transition:width .25s;
+  .pf-tag{font-size:13px;color:var(--gold);margin-bottom:14px;}
+  .project-feature h3{font-size:24px;margin:0 0 14px;}
+  .project-feature p{font-size:15px;line-height:1.65;color:var(--text-on-ink-2);margin:0 0 24px;}
+  .shot-frame{
+    display:block;border-radius:12px;overflow:hidden;
+    border:1px solid var(--ink-line);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+    background:var(--card-bg);transition:transform .2s ease, box-shadow .2s ease;
   }
-  nav ul li a:hover::after{width:100%;}
-  .nav-right{display:flex; align-items:center; gap:1.4rem;}
-  #langToggle{
-    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em;
-    border:1px solid var(--panel-line); background:transparent; color:var(--ivory);
-    padding:.45rem .8rem; cursor:pointer; transition:.25s;
-  }
-  #langToggle:hover{border-color:var(--gold); color:var(--gold);}
-  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; z-index:101; position:relative;}
-  .nav-toggle span{width:22px; height:1.5px; background:var(--ivory); transition:transform .25s, opacity .25s;}
-  .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-  .nav-toggle.open span:nth-child(2){opacity:0;}
-  .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  .shot-frame:hover{transform:translateY(-3px);box-shadow:0 26px 60px -18px rgba(0,0,0,0.7);}
+  .shot-frame .shot-bar{display:flex;gap:6px;padding:10px 12px;background:var(--surface-2);}
+  .shot-frame .shot-bar span{width:9px;height:9px;border-radius:50%;background:var(--dot-color);}
+  .shot-frame img{display:block;width:100%;height:auto;}
+  .shot-caption{font-size:12.5px;color:var(--text-on-ink-2);margin-top:12px;text-align:center;}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .project-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:28px;}
+  .project-card .shot-frame{margin-bottom:20px;}
+  .project-card .pc-tag{font-size:12.5px;color:var(--teal);font-weight:600;margin-bottom:10px;}
+  .project-card h3{font-size:17px;margin:0 0 10px;}
+  .project-card p{font-size:14.5px;color:var(--text-2);line-height:1.6;margin:0;}
+  .pc-link{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;}
+  .pc-link:hover{text-decoration:underline;}
+  .pc-placeholder{margin-bottom:20px;border-radius:12px;overflow:hidden;border:1px solid var(--card-border);}
+  .pc-placeholder .shot-bar{display:flex;gap:6px;padding:10px 12px;background:var(--surface-2);}
+  .pc-placeholder .shot-bar span{width:9px;height:9px;border-radius:50%;background:var(--dot-color);}
+  .pc-placeholder-body{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-2);font-size:13px;gap:10px;}
+  .pc-placeholder-body svg{width:28px;height:28px;flex-shrink:0;opacity:0.6;}
+  .pc-note{font-size:12.5px;color:var(--text-2);margin-top:16px;font-style:italic;}
+
+  .skills-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .skill-col h3{font-size:14px;margin:0 0 14px;color:var(--text-2);text-transform:none;}
+  .skill-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-pill{font-size:13.5px;padding:7px 14px;border-radius:999px;background:var(--paper-2);}
+
+  .timeline{border-left:2px solid var(--paper-2);padding-left:28px;display:flex;flex-direction:column;gap:32px;}
+  .t-item .t-date{font-size:13px;color:var(--text-2);margin-bottom:4px;}
+  .t-item h3{font-size:16px;margin:0 0 6px;}
+  .t-item p{font-size:14.5px;color:var(--text-2);margin:0;line-height:1.6;}
+
+  .cv-wrap{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start;}
+  .cv-photo-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:22px;text-align:center;}
+  .cv-photo-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:14px;}
+  .cv-photo-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;}
+  .cv-photo-role{font-size:12.5px;color:var(--text-2);margin-top:4px;}
+  .cv-docs{display:flex;flex-direction:column;gap:16px;}
+  .cv-doc-card{display:flex;align-items:center;gap:18px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:22px 26px;text-decoration:none;color:var(--text-1);transition:border-color .2s ease, transform .2s ease;}
+  .cv-doc-card:hover{border-color:var(--teal);transform:translateX(4px);}
+  .cv-doc-icon{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:var(--paper-2);color:var(--teal);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+  .cv-doc-text{flex:1;}
+  .cv-doc-card h3{font-size:16px;margin:0 0 4px;}
+  .cv-doc-card p{font-size:13.5px;color:var(--text-2);margin:0;}
+  .cv-doc-cta{font-size:13px;font-weight:600;color:var(--teal);white-space:nowrap;}
+  .cv-doc-countdown{font-weight:600;color:var(--teal);}
+  .cv-doc-countdown.is-now{color:var(--gold);}
+
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .news-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:24px;}
+  .news-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:4px 10px;border-radius:999px;margin-bottom:14px;}
+  .news-tag-2026{background:var(--paper-2);color:var(--text-2);}
+  .news-tag-2027{background:rgba(31,122,108,0.14);color:var(--teal);}
+  .news-card h3{font-size:15.5px;margin:0 0 10px;line-height:1.3;}
+  .news-card p{font-size:13.5px;color:var(--text-2);line-height:1.6;margin:0;}
+  .news-sources{font-size:12px;color:var(--text-2);margin-top:28px;opacity:0.8;}
+
+  footer{background:var(--ink);color:var(--text-on-ink-2);padding:56px 48px;}
+  .footer-inner{max-width:1180px;margin:0 auto;}
+  footer h2{color:var(--text-on-ink);font-size:26px;margin:0 0 20px;max-width:16ch;}
+  .contact-row{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;margin-top:8px;}
+  .contact-row a{text-decoration:underline;}
 
   @media (max-width:860px){
-    nav ul{
-      position:fixed; inset:0 0 0 30%; top:0;
-      background:var(--bg-alt); flex-direction:column; justify-content:center; align-items:flex-start;
-      padding:3rem 2rem; gap:1.6rem; font-size:1.1rem;
-      transform:translateX(100%); transition:transform .35s ease;
-      border-left:1px solid var(--panel-line);
-    }
-    nav ul.open{transform:translateX(0);}
-    .nav-toggle{display:flex;}
-  }
-
-  /* ============ HERO ============ */
-  .hero{
-    min-height:100vh;
-    display:flex; align-items:center;
-    position:relative;
-    padding-top: calc(var(--danger-space) + 2rem);
-    overflow:hidden;
-  }
-  .hero-dial{
-    position:absolute; right:-10%; top:50%; transform:translateY(-50%);
-    width:min(640px, 60vw); aspect-ratio:1/1; border-radius:50%;
-    background:
-      repeating-conic-gradient(var(--panel-line) 0deg 0.6deg, transparent 0.6deg 30deg);
-    border:1px solid var(--panel-line);
-    opacity:.55;
-  }
-  .hero-dial::before, .hero-dial::after{
-    content:""; position:absolute; left:50%; top:50%;
-    background:var(--gold); transform-origin:0% 50%;
-    border-radius:2px;
-  }
-  .hero-dial::before{ /* aiguille heures */
-    width:26%; height:2px; margin-top:-1px;
-    animation: spin-slow 480s linear infinite;
-    opacity:.8;
-  }
-  .hero-dial::after{ /* aiguille minutes */
-    width:36%; height:1.4px; margin-top:-.7px;
-    background:var(--teal);
-    animation: spin-slow 60s linear infinite;
-    opacity:.6;
-  }
-  @keyframes spin-slow{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
-
-  .hero-inner{position:relative; z-index:2; max-width:680px;}
-  .hero-inner .eyebrow{margin-bottom:1.4rem;}
-  .hero h1{
-    font-size:clamp(2.6rem, 6vw, 4.6rem);
-    line-height:1.05;
-    margin-bottom:1.2rem;
-  }
-  .hero h1 em{font-style:italic; color:var(--gold);}
-  .hero p.tagline{
-    font-size:1.05rem; color:var(--ivory-dim); max-width:520px; margin-bottom:2.2rem;
-  }
-  .hero-cta{display:flex; gap:1rem; flex-wrap:wrap;}
-  .btn{
-    font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
-    padding:.95rem 1.6rem; border:1px solid var(--gold); color:var(--gold);
-    transition:.25s; display:inline-block; background:transparent;
-  }
-  .btn:hover{background:var(--gold); color:var(--bg);}
-  .btn.ghost{border-color:var(--panel-line); color:var(--ivory-dim);}
-  .btn.ghost:hover{border-color:var(--ivory); color:var(--ivory); background:transparent;}
-
-  .scroll-cue{
-    position:absolute; bottom:2.4rem; left:6vw; font-family:var(--font-mono);
-    font-size:.7rem; letter-spacing:.16em; color:var(--steel); text-transform:uppercase;
-    display:flex; align-items:center; gap:.6rem;
-  }
-  .scroll-cue::after{content:""; width:1px; height:34px; background:var(--steel); display:block; animation:scrollcue 1.8s ease-in-out infinite;}
-  @keyframes scrollcue{ 0%,100%{opacity:.2;} 50%{opacity:.9;} }
-
-  /* ============ ABOUT ============ */
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;}
-  .about-text h2{font-size:clamp(1.8rem, 3vw, 2.6rem); margin-bottom:1.6rem;}
-  .about-text p{color:var(--ivory-dim); margin-bottom:1.1rem; max-width:52ch;}
-  .about-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem;}
-  .stat{border-top:1px solid var(--panel-line); padding-top:1rem;}
-  .stat .num{font-family:var(--font-display); font-size:2.2rem; color:var(--gold);}
-  .stat .label{font-family:var(--font-mono); font-size:.72rem; color:var(--steel); letter-spacing:.06em; text-transform:uppercase;}
-  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
-
-  /* ============ DIAL / SKILLS (signature element) ============ */
-  .skills-wrap{display:grid; grid-template-columns:.85fr 1fr; gap:3rem; align-items:center;}
-  .dial-box{position:relative; width:100%; max-width:420px; aspect-ratio:1/1; margin:0 auto;}
-  .dial-face{
-    position:absolute; inset:0; border-radius:50%;
-    background: radial-gradient(circle at 50% 50%, var(--panel) 0%, var(--bg-alt) 72%);
-    border:1px solid var(--panel-line);
-    background-image:
-      radial-gradient(circle at 50% 50%, var(--panel) 0%, var(--bg-alt) 72%),
-      repeating-conic-gradient(var(--panel-line) 0deg 0.7deg, transparent 0.7deg 30deg);
-  }
-  .dial-center{
-    position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px;
-    background:var(--gold); border-radius:50%; z-index:3;
-  }
-  .dial-hand{
-    position:absolute; left:50%; top:50%; height:2px; width:30%;
-    background:var(--gold); transform-origin:0 50%;
-    transform:rotate(35deg);
-  }
-  .marker{
-    position:absolute; transform:translate(-50%,-50%);
-    width:15px; height:15px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--teal);
-    cursor:pointer; transition:.25s; z-index:4;
-  }
-  .marker:hover, .marker.active{background:var(--teal); box-shadow:0 0 0 6px rgba(95,182,174,.15);}
-  .skill-cards{display:flex; flex-direction:column; gap:.1rem;}
-  .skill-card{
-    border-top:1px solid var(--panel-line); padding:1.1rem 0; cursor:pointer; transition:.2s;
-    opacity:.55;
-  }
-  .skill-card:last-child{border-bottom:1px solid var(--panel-line);}
-  .skill-card.active{opacity:1;}
-  .skill-card .row{display:flex; justify-content:space-between; align-items:baseline;}
-  .skill-card h3{font-size:1.05rem; font-weight:500;}
-  .skill-card .lvl{font-family:var(--font-mono); font-size:.72rem; color:var(--gold);}
-  .skill-card p{color:var(--ivory-dim); font-size:.9rem; margin-top:.4rem; max-width:48ch;}
-  @media (max-width:860px){.skills-wrap{grid-template-columns:1fr;}}
-
-  /* ============ TIMELINE ============ */
-  .timeline{position:relative; padding-left:2.4rem;}
-  .timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--panel-line);}
-  .tl-item{position:relative; padding-bottom:2.6rem;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:""; position:absolute; left:-2.4rem; top:4px; width:11px; height:11px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--gold);
-  }
-  .tl-item .meta{font-family:var(--font-mono); font-size:.72rem; color:var(--steel); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.3rem;}
-  .tl-item h3{font-size:1.2rem; margin-bottom:.3rem;}
-  .tl-item .role{color:var(--gold); font-size:.9rem; margin-bottom:.6rem; font-family:var(--font-mono);}
-  .tl-item p{color:var(--ivory-dim); max-width:60ch; font-size:.94rem;}
-
-  /* ============ EDUCATION ============ */
-  .edu-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:1.4rem;}
-  .edu-card{border:1px solid var(--panel-line); padding:1.6rem; background:var(--panel);}
-  .edu-card .meta{font-family:var(--font-mono); font-size:.7rem; color:var(--teal); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.7rem;}
-  .edu-card h3{font-size:1.05rem; margin-bottom:.4rem;}
-  .edu-card p{color:var(--ivory-dim); font-size:.86rem;}
-  .cert-subhead{
-    font-family:var(--font-display); font-weight:500; font-size:1.2rem;
-    margin:2.6rem 0 1.2rem; color:var(--ivory-dim);
-  }
-  .cert-grid .edu-card{padding:1.2rem 1.4rem;}
-  .cert-grid .edu-card h3{font-size:.95rem;}
-
-  /* ============ FOCUS / PROJECTS ============ */
-  .focus-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:1.4rem;}
-  .focus-card{
-    border:1px solid var(--panel-line); padding:2rem 1.6rem; position:relative; overflow:hidden;
-    transition:.3s;
-  }
-  .focus-card:hover{border-color:var(--gold);}
-  .focus-card .idx{font-family:var(--font-mono); color:var(--steel); font-size:.75rem; margin-bottom:1.4rem; display:block;}
-  .focus-card h3{font-size:1.1rem; margin-bottom:.7rem;}
-  .focus-card p{color:var(--ivory-dim); font-size:.9rem;}
-  .focus-card .tags{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.1rem;}
-  .focus-card .tags span{font-family:var(--font-mono); font-size:.66rem; color:var(--gold); border:1px solid var(--panel-line); padding:.2rem .5rem;}
-  @media (max-width:860px){.focus-grid{grid-template-columns:1fr;}}
-
-  /* ============ LANGUAGES (jauges "réserve de marche") ============ */
-  .lang-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem;}
-  .lang-card{text-align:center;}
-  .gauge{width:104px; height:104px; margin:0 auto .9rem;}
-  .gauge circle{fill:none; stroke-width:4;}
-  .gauge .track{stroke:var(--panel-line);}
-  .gauge .fill{stroke:var(--gold); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset 1s ease;}
-  .gauge text{font-family:var(--font-mono); font-size:13px; fill:var(--ivory);}
-  .lang-card h3{font-size:.98rem; margin-bottom:.2rem;}
-  .lang-card p{font-family:var(--font-mono); font-size:.7rem; color:var(--steel); text-transform:uppercase;}
-  @media (max-width:860px){.lang-grid{grid-template-columns:repeat(2,1fr);}}
-
-  /* ============ BEYOND ============ */
-  .beyond-list{display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem;}
-  .beyond-item{display:flex; gap:1rem; border-top:1px solid var(--panel-line); padding-top:1.1rem;}
-  .beyond-item .mark{font-family:var(--font-mono); color:var(--gold); font-size:.8rem;}
-  .beyond-item h3{font-size:1rem; margin-bottom:.3rem;}
-  .beyond-item p{color:var(--ivory-dim); font-size:.87rem;}
-  @media (max-width:700px){.beyond-list{grid-template-columns:1fr;}}
-
-  /* ============ CONTACT ============ */
-  .contact-wrap{
-    display:flex; flex-direction:column; align-items:flex-start; gap:1.6rem;
-    border:1px solid var(--panel-line); padding:3rem; background:var(--panel);
-  }
-  .contact-wrap h2{font-size:clamp(1.8rem,3.4vw,2.8rem); max-width:640px;}
-  .contact-links{display:flex; gap:1.2rem; flex-wrap:wrap;}
-  footer{
-    padding:2.4rem 6vw; border-top:1px solid var(--panel-line);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
-    font-family:var(--font-mono); font-size:.72rem; color:var(--steel);
-  }
-
-  /* ============ CHATBOT FAQ ============ */
-  #chatFab{
-    position:fixed; bottom:1.6rem; right:1.6rem; z-index:200;
-    width:56px; height:56px; border-radius:50%;
-    background:var(--gold); color:var(--bg); border:none; cursor:pointer;
-    font-family:var(--font-display); font-size:1.3rem;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 6px 24px rgba(0,0,0,.4);
-    transition:.25s;
-  }
-  #chatFab:hover{transform:scale(1.06);}
-  #chatPanel{
-    position:fixed; bottom:5.2rem; right:1.6rem; z-index:200;
-    width:320px; max-height:440px; background:var(--panel);
-    border:1px solid var(--panel-line); display:none; flex-direction:column;
-    box-shadow:0 12px 40px rgba(0,0,0,.5);
-  }
-  #chatPanel.open{display:flex;}
-  #chatHead{padding:.9rem 1rem; border-bottom:1px solid var(--panel-line); font-family:var(--font-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); display:flex; justify-content:space-between;}
-  #chatHead button{background:none; border:none; color:var(--steel); cursor:pointer; font-size:1rem;}
-  #chatBody{flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:.7rem; font-size:.85rem;}
-  .msg{max-width:85%; padding:.55rem .8rem; line-height:1.4;}
-  .msg.bot{background:var(--bg-alt); align-self:flex-start; color:var(--ivory-dim);}
-  .msg.user{background:var(--gold); color:var(--bg); align-self:flex-end;}
-  #chatChips{display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem 1rem; border-top:1px solid var(--panel-line);}
-  #chatChips button{
-    font-family:var(--font-mono); font-size:.68rem; border:1px solid var(--panel-line);
-    background:transparent; color:var(--ivory-dim); padding:.35rem .6rem; cursor:pointer; transition:.2s;
-  }
-  #chatChips button:hover{border-color:var(--gold); color:var(--gold);}
-  #chatInputRow{display:flex; border-top:1px solid var(--panel-line);}
-  #chatInput{flex:1; background:transparent; border:none; color:var(--ivory); padding:.8rem 1rem; font-family:var(--font-body); font-size:.85rem;}
-  #chatInput:focus{outline:none;}
-  #chatSend{background:none; border:none; color:var(--gold); padding:0 1rem; cursor:pointer;}
-
-  /* ============ Reveal on scroll ============ */
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in{opacity:1; transform:translateY(0);}
-
-  /* ============ Focus visibility & motion ============ */
-  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .hero-dial::before, .hero-dial::after{animation:none;}
-    .reveal{opacity:1; transform:none; transition:none;}
-    .scroll-cue::after{animation:none;}
+    .nav{padding:22px 24px;} .nav-links{display:none;}
+    .theme-toggle{margin-left:0;}
+    .hero-inner{grid-template-columns:1fr;padding:8px 24px 56px;text-align:left;}
+    .avatar{order:-1;}
+    section{padding:56px 24px;}
+    .project-feature{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .skills-wrap{grid-template-columns:1fr;}
+    .cv-wrap{grid-template-columns:1fr;}
+    .news-grid{grid-template-columns:1fr;}
   }
 </style>
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
-<header>
-  <div class="logo">JAD<span>.</span></div>
-  <button class="nav-toggle" id="navToggle" aria-label="menu"><span></span><span></span><span></span></button>
-  <nav>
-    <ul id="navList">
-      <li><a href="#about" data-i18n="nav.about">À propos</a></li>
-      <li><a href="#skills" data-i18n="nav.skills">Compétences</a></li>
-      <li><a href="#experience" data-i18n="nav.experience">Parcours</a></li>
-      <li><a href="#focus" data-i18n="nav.focus">Projets</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-    </ul>
+<div class="hero">
+  <nav class="nav">
+    <span class="brand">Jad Sayadi</span>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#projets">Projets</a>
+        <a href="#cv">CV</a>
+        <a href="#actualites">Actualités IA</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
   </nav>
-  <div class="nav-right">
-    <button id="langToggle">EN</button>
-  </div>
-</header>
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero-dial" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="eyebrow" data-i18n="hero.eyebrow">Business × Data × Intelligence Artificielle</div>
-    <h1 data-i18n-html="hero.title">Jad — passerelle entre le <em>business</em> et la <em>data/IA</em></h1>
-    <p class="tagline" data-i18n="hero.tagline">De la category management à la Business Intelligence et aux agents IA : MSc AI for Business à Aivancity, projets concrets de data et d'automatisation, un pied dans le métier et un pied dans la tech.</p>
-    <div class="hero-cta">
-      <a class="btn" href="#experience" data-i18n="hero.cta1">Voir mon parcours</a>
-      <a class="btn ghost" href="#contact" data-i18n="hero.cta2">Me contacter</a>
-    </div>
-  </div>
-  <div class="scroll-cue" data-i18n="hero.scroll">Défiler</div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section id="about">
-  <div class="container about-grid">
-    <div class="about-text reveal">
-      <div class="eyebrow" data-i18n="about.eyebrow">À propos</div>
-      <h2 data-i18n="about.title">Un profil hybride, façonné par le terrain</h2>
-      <p data-i18n="about.p1">Diplômé de SKEMA Business School (Licence Économie & Gestion) et de Grenoble École de Management (Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, finance d'entreprise et business development.</p>
-      <p data-i18n="about.p2">Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je suis depuis octobre 2026 le MSc AI for Business d'Aivancity (Paris-Villejuif).</p>
-      <p data-i18n="about.p3">Mon positionnement : traduire les besoins métier en solutions IA concrètes — Business Intelligence, agents Copilot Studio, bases du développement data (Python, SQL) — pour prolonger cette passerelle jusqu'au terrain technique.</p>
-    </div>
-    <div class="about-stats reveal">
-      <div class="stat"><div class="num">4</div><div class="label" data-i18n="about.stat1">Langues parlées</div></div>
-      <div class="stat"><div class="num">4</div><div class="label" data-i18n="about.stat2">Secteurs traversés</div></div>
-      <div class="stat"><div class="num">Bac+5</div><div class="label" data-i18n="about.stat3">Grenoble EM / SKEMA</div></div>
-      <div class="stat"><div class="num">2027</div><div class="label" data-i18n="about.stat4">MSc AI for Business</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS DIAL ============ -->
-<section id="skills">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="skills.eyebrow">Compétences</div>
-      <h2 data-i18n="skills.title">Le cadran de compétences</h2>
-      <p data-i18n="skills.sub">Chaque heure du cadran correspond à un pôle de compétence. Cliquez sur un repère pour en savoir plus.</p>
-    </div>
-    <div class="skills-wrap reveal">
-      <div class="dial-box">
-        <div class="dial-face"></div>
-        <div class="dial-hand" id="dialHand"></div>
-        <div class="dial-center"></div>
-        <!-- markers positioned in JS -->
-      </div>
-      <div class="skill-cards" id="skillCards"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="exp.eyebrow">Parcours</div>
-      <h2 data-i18n="exp.title">Expérience professionnelle</h2>
-    </div>
-    <div class="timeline reveal" id="timeline"></div>
-  </div>
-</section>
-
-<!-- ============ EDUCATION ============ -->
-<section id="education">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="edu.eyebrow">Formation</div>
-      <h2 data-i18n="edu.title">Éducation & certifications</h2>
-    </div>
-    <div class="edu-grid reveal" id="eduGrid"></div>
-    <h3 class="cert-subhead reveal" data-i18n="edu.certSubhead">Certifications</h3>
-    <div class="edu-grid cert-grid reveal" id="certGrid"></div>
-  </div>
-</section>
-
-<!-- ============ FOCUS / PROJECTS ============ -->
-<section id="focus">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="focus.eyebrow">Axes de travail</div>
-      <h2 data-i18n="focus.title">Agents IA, data & automatisation</h2>
-      <p data-i18n="focus.sub">Des projets concrets, du prototype d'agent au tableau de bord, qui incarnent mon virage vers l'IA appliquée.</p>
-    </div>
-    <div class="focus-grid reveal" id="focusGrid"></div>
-  </div>
-</section>
-
-<!-- ============ LANGUAGES ============ -->
-<section id="languages">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="lang.eyebrow">Langues</div>
-      <h2 data-i18n="lang.title">Réserve de marche linguistique</h2>
-    </div>
-    <div class="lang-grid reveal" id="langGrid"></div>
-  </div>
-</section>
-
-<!-- ============ BEYOND ============ -->
-<section id="beyond">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="beyond.eyebrow">Au-delà du travail</div>
-      <h2 data-i18n="beyond.title">Ce qui nourrit mon profil</h2>
-    </div>
-    <div class="beyond-list reveal" id="beyondList"></div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-wrap reveal">
-      <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
-      <h2 data-i18n="contact.title">Parlons de votre projet IA</h2>
-      <div class="contact-links">
-        <a class="btn" href="mailto:jadsayadi2002@gmail.com" data-i18n="contact.email">Écrire un email</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/jadsayadi/" target="_blank" rel="noopener" data-i18n="contact.linkedin">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/jad-aibridge" target="_blank" rel="noopener" data-i18n="contact.github">GitHub</a>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Business-to-AI Bridge</div>
+      <h1>Je relie la data, l'IA et les décisions business.</h1>
+      <p>Étudiant au MSc AI for Business (Aivancity), profil hybride entre analyse de données, stratégie commerciale et IA appliquée — avec l'ambition de rejoindre les équipes IA de Microsoft.</p>
+      <div class="hero-ctas">
+        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        <a href="mailto:jadsayadi2002@gmail.com" class="btn btn-ghost">Me contacter</a>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div>© <span id="year"></span> Jad</div>
-  <div data-i18n="footer.note">Paris, France</div>
-</footer>
-
-<!-- ============ CHATBOT ============ -->
-<button id="chatFab" aria-label="Ouvrir le chat">✦</button>
-<div id="chatPanel">
-  <div id="chatHead"><span data-i18n="chat.title">FAQ — Jad</span><button id="chatClose">✕</button></div>
-  <div id="chatBody"></div>
-  <div id="chatChips"></div>
-  <div id="chatInputRow">
-    <input id="chatInput" type="text" data-i18n-placeholder="chat.placeholder" placeholder="Pose ta question…">
-    <button id="chatSend">→</button>
+    <div class="avatar"><img src="assets/jad-avatar.jpg" alt="Photo de profil de Jad Sayadi"></div>
   </div>
 </div>
 
+<section id="projets">
+  <div class="section-head">
+    <h2>Projet phare</h2>
+    <p>Un prototype construit de A à Z pour illustrer comment l'IA peut rendre la donnée accessible aux équipes business, sans data analyst dédié.</p>
+  </div>
+  <div class="project-feature">
+    <div class="pf-text">
+      <div class="pf-tag">Prototype fonctionnel</div>
+      <h3>Copilote Business</h3>
+      <p>Un copilote data interactif : on pose une question en français sur les ventes d'une PME, il répond avec le bon graphique — pas un tableau de 40 colonnes. Le moteur de compréhension tourne réellement en <b>Python dans le navigateur</b> (WebAssembly, via Pyodide), avec un score de confiance affiché pour chaque réponse, et un repli JavaScript si Python ne peut pas se charger.</p>
+      <a href="demos/copilote-business/" class="btn btn-primary" target="_blank" rel="noopener">Essayer la démo →</a>
+    </div>
+    <div class="pf-visual">
+      <a class="shot-frame" href="demos/copilote-business/" target="_blank" rel="noopener" aria-label="Ouvrir la démo Copilote Business">
+        <div class="shot-bar"><span></span><span></span><span></span></div>
+        <img src="assets/copilote-business-screenshot.png" alt="Capture d'écran de Copilote Business répondant à la question &quot;Quel est le produit le plus vendu ?&quot; avec un graphique et une réponse en français">
+      </a>
+      <div class="shot-caption">Capture réelle de la démo — cliquez pour l'essayer vous-même</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Autres projets IA</h2>
+    <p>Prototypes personnels construits de A à Z en autoformation, en écho à des projets menés en parallèle du MSc — chacun avec une démo réelle à essayer, sauf celui livré à un client, présenté ici en contexte.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <a class="shot-frame" href="demos/clinique-cv/" target="_blank" rel="noopener" aria-label="Ouvrir la démo Clinique CV">
+        <div class="shot-bar"><span></span><span></span><span></span></div>
+        <img src="assets/clinique-cv-screenshot.png" alt="Capture d'écran de Clinique CV affichant le score de correspondance de deux profils face à une offre d'emploi">
+      </a>
+      <div class="pc-tag">Python (Pyodide) · WebAssembly</div>
+      <h3>Clinique CV — matching RH</h3>
+      <p>Prototype personnel construit en écho à mon projet de groupe « Clinique IA/Data » à Aivancity : un moteur de scoring CV ↔ offre d'emploi qui tourne réellement en Python, dans le navigateur.</p>
+      <a href="demos/clinique-cv/" class="pc-link" target="_blank" rel="noopener">Essayer la démo →</a>
+    </div>
+    <div class="project-card">
+      <a class="shot-frame" href="demos/talent-adoption-copilot/" target="_blank" rel="noopener" aria-label="Ouvrir la démo Talent &amp; Adoption Copilot">
+        <div class="shot-bar"><span></span><span></span><span></span></div>
+        <img src="assets/adoption-copilot-screenshot.png" alt="Capture d'écran de l'agent Talent &amp; Adoption Copilot répondant à deux questions sur un CRM fictif, avec score de confiance">
+      </a>
+      <div class="pc-tag">Recréation web · Copilot Studio</div>
+      <h3>Talent &amp; Adoption Copilot</h3>
+      <p>Recréation fonctionnelle de l'agent initialement prototypé sur Microsoft Copilot Studio : un copilote d'adoption d'outil interne, avec un score de confiance affiché à chaque réponse.</p>
+      <a href="demos/talent-adoption-copilot/" class="pc-link" target="_blank" rel="noopener">Essayer la démo →</a>
+    </div>
+    <div class="project-card">
+      <div class="pc-placeholder">
+        <div class="shot-bar"><span></span><span></span><span></span></div>
+        <div class="pc-placeholder-body">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><path d="M7 13h4M7 16h7"/></svg>
+          <span>Outil interne — accès réservé au client</span>
+        </div>
+      </div>
+      <div class="pc-tag">No-code · Base44</div>
+      <h3>Application de gestion sur-mesure</h3>
+      <p>Conception et développement en no-code (Base44) d'un outil métier de bout en bout pour une structure ne disposant d'aucun outil digital — prototypage rapide, de l'idée à l'application fonctionnelle.</p>
+      <p class="pc-note">Livré à un client réel : pas de démo publique, mais j'en détaille volontiers la démarche à l'oral.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="section-head">
+    <h2>CV &amp; profil</h2>
+    <p>Deux versions à jour selon ce que vous recrutez — stage de fin d'études ou alternance dès janvier 2027.</p>
+  </div>
+  <div class="cv-wrap">
+    <div class="cv-photo-card">
+      <img src="assets/jad-photo.jpg" alt="Photo de profil de Jad Sayadi">
+      <div class="cv-photo-name">Jad Sayadi</div>
+      <div class="cv-photo-role">Business Analyst Data &amp; IA</div>
+    </div>
+    <div class="cv-docs">
+      <a class="cv-doc-card" href="assets/CV_Jad_Sayadi_Alternance_IA_2027.pdf" target="_blank" rel="noopener">
+        <div class="cv-doc-icon">PDF</div>
+        <div class="cv-doc-text">
+          <h3>CV — Alternance Data &amp; IA</h3>
+          <p>Contrat d'apprentissage · <span class="cv-doc-countdown" data-available="2027-01-01">disponible dès janvier 2027</span></p>
+        </div>
+        <span class="cv-doc-cta">Télécharger ↓</span>
+      </a>
+      <a class="cv-doc-card" href="assets/CV_Jad_Sayadi_Stage_IA_2027.pdf" target="_blank" rel="noopener">
+        <div class="cv-doc-icon">PDF</div>
+        <div class="cv-doc-text">
+          <h3>CV — Stage Data &amp; IA (6 mois)</h3>
+          <p>Stage de fin d'études · <span class="cv-doc-countdown" data-available="2027-05-01">disponible dès mai 2027</span></p>
+        </div>
+        <span class="cv-doc-cta">Télécharger ↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="section-head">
+    <h2>Parcours</h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-date">2026 – 2027</div>
+      <h3>MSc Artificial Intelligence for Business — Aivancity</h3>
+      <p>IA, Machine Learning, Data Science, Business Analytics, Python, SQL, gouvernance des données.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Fév. – Avr. 2026</div>
+      <h3>SAGE Automotive Interiors — Rabat, Maroc</h3>
+      <p>Assistant finance d'entreprise (stage) : analyse de données opérationnelles sous Excel avancé et Microsoft Copilot, suivi budgétaire mensuel et restitution des écarts budget vs réalisé en comité de pilotage.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Sept. 2023 – Nov. 2025</div>
+      <h3>Centrale Intersport France — Category Manager</h3>
+      <p>Pilotage de la performance d'un portefeuille multi-marques sous Power BI (+100 benchmarks), coordination avec 20+ fournisseurs internationaux (Nike, Adidas, Skechers, Fila…), contribution à +17 % de marge et -30 % de ruptures de stock.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Oct. 2023 – Avr. 2025</div>
+      <h3>Avant-Garde — Grenoble, France</h3>
+      <p>Content Lead (CDD temps partiel, marketing du luxe) : pilotage de la stratégie éditoriale et gestion de projet pour des contenus mode inspirés des codes Chanel &amp; LVMH.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Janv. – Avr. 2023</div>
+      <h3>Links Consultant — Lille, France</h3>
+      <p>Business Developer &amp; Digital Strategy Consultant : diagnostics data (audit Google Analytics / Search Console) et recommandations pour des PME, en relation directe avec les dirigeants.</p>
+    </div>
+    <div class="t-item">
+      <div class="t-date">2022 – 2025</div>
+      <h3>Skema Business School &amp; Grenoble École de Management</h3>
+      <p>Licence Économie &amp; Gestion, puis Mastère Spécialisé Technologies d'Innovation (grade Master).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Compétences &amp; langues</h2>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-col">
+      <h3>IA générative &amp; automatisation</h3>
+      <div class="skill-list">
+        <span class="skill-pill">Microsoft Copilot</span>
+        <span class="skill-pill">Copilot Studio</span>
+        <span class="skill-pill">Prompt engineering</span>
+        <span class="skill-pill">n8n</span>
+        <span class="skill-pill">Power Automate</span>
+        <span class="skill-pill">Base44 (no-code)</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <h3>Data &amp; gestion de projet</h3>
+      <div class="skill-list">
+        <span class="skill-pill">Power BI</span>
+        <span class="skill-pill">SQL (SQLite)</span>
+        <span class="skill-pill">Excel avancé (TCD, Power Query)</span>
+        <span class="skill-pill">Jira</span>
+        <span class="skill-pill">Python (bases)</span>
+        <span class="skill-pill">Pack Office</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <h3>Langues</h3>
+      <div class="skill-list">
+        <span class="skill-pill">Français (natif)</span>
+        <span class="skill-pill">Anglais C1</span>
+        <span class="skill-pill">Arabe courant</span>
+        <span class="skill-pill">Espagnol B2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actualites">
+  <div class="section-head">
+    <h2>Actualités IA — 2026, et ce qui se prépare en 2027</h2>
+    <p>Une veille que je tiens pour mon propre travail. Trois faits marquants de 2026, trois choses à préparer pour 2027.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <span class="news-tag news-tag-2026">2026</span>
+      <h3>L'IA agentique sort des pilotes</h3>
+      <p>Les budgets IA ont presque doublé en un an (environ 1,7 % du chiffre d'affaires fin 2025 contre 3,3 % courant 2026), et près de la moitié des entreprises étudiées sont passées d'une logique de test à une industrialisation réelle.</p>
+    </div>
+    <div class="news-card">
+      <span class="news-tag news-tag-2026">2026</span>
+      <h3>La donnée devient le vrai sujet</h3>
+      <p>Avec l'entrée en application complète de l'AI Act européen, la transparence sur les sources de données et la traçabilité des contenus générés sont devenues obligatoires : sans gouvernance des données, l'IA ne transforme pas une entreprise, elle accélère surtout l'approximation.</p>
+    </div>
+    <div class="news-card">
+      <span class="news-tag news-tag-2026">2026</span>
+      <h3>Le marché des modèles se fragmente</h3>
+      <p>La part d'usage cumulée des trois plus grands fournisseurs de modèles a nettement reculé sur certaines plateformes développeurs en un an, signe d'une spécialisation par métier plutôt que d'une course au modèle unique.</p>
+    </div>
+    <div class="news-card">
+      <span class="news-tag news-tag-2027">2027</span>
+      <h3>La gouvernance de l'agentique devient prioritaire</h3>
+      <p>Plusieurs cabinets d'analystes anticipent qu'une part importante des projets d'IA agentique lancés sans cadre clair sera abandonnée d'ici 2027 : savoir cadrer, documenter et auditer un agent comptera autant que savoir en construire un.</p>
+    </div>
+    <div class="news-card">
+      <span class="news-tag news-tag-2027">2027</span>
+      <h3>Donnée et no-code, des compétences clés</h3>
+      <p>Avec la multiplication des agents dans les processus métier, structurer une donnée, choisir le bon outil d'automatisation (n8n, Power Automate) et bien formuler un prompt deviennent des atouts différenciants, bien au-delà des équipes techniques.</p>
+    </div>
+    <div class="news-card">
+      <span class="news-tag news-tag-2027">2027</span>
+      <h3>L'acculturation IA, un sujet RH à part entière</h3>
+      <p>Les entreprises qui réussissent leur passage à l'échelle investissent autant dans la formation et l'accompagnement au changement que dans la technologie — un angle que j'explore avec mon projet Talent &amp; Adoption Copilot.</p>
+    </div>
+  </div>
+  <p class="news-sources">Synthèse personnelle à partir d'études et publications sectorielles 2026 (Gartner, Forrester, IDC, Bpifrance, données d'usage OpenRouter).</p>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <h2>On en parle ?</h2>
+    <div class="contact-row">
+      <a href="mailto:jadsayadi2002@gmail.com">jadsayadi2002@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jadsayadi/" target="_blank" rel="noopener">LinkedIn</a>
+      <span>+33 7 49 86 20 25</span>
+    </div>
+  </div>
+</footer>
+
 <script>
-/* ============================================================
-   CONFIG — modifie ces valeurs pour personnaliser le site
-   ============================================================ */
-const CONFIG = {
-  email: "jadsayadi2002@gmail.com",
-  linkedin: "https://www.linkedin.com/in/jadsayadi/",
-  github: "https://github.com/jad-aibridge"
-};
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ============================================================
-   I18N — dictionnaire FR / EN
-   ============================================================ */
-const DICT = {
-  "nav.about": {fr:"À propos", en:"About"},
-  "nav.skills": {fr:"Compétences", en:"Skills"},
-  "nav.experience": {fr:"Parcours", en:"Experience"},
-  "nav.focus": {fr:"Projets", en:"Focus"},
-  "nav.contact": {fr:"Contact", en:"Contact"},
-  "hero.eyebrow": {fr:"Business × Data × Intelligence Artificielle", en:"Business × Data × Artificial Intelligence"},
-  "hero.tagline": {fr:"De la category management à la Business Intelligence et aux agents IA : MSc AI for Business à Aivancity, projets concrets de data et d'automatisation, un pied dans le métier et un pied dans la tech.", en:"From category management to Business Intelligence and AI agents: MSc AI for Business at Aivancity, hands-on data and automation projects — one foot in the business, one foot in the tech."},
-  "hero.cta1": {fr:"Voir mon parcours", en:"See my experience"},
-  "hero.cta2": {fr:"Me contacter", en:"Get in touch"},
-  "hero.scroll": {fr:"Défiler", en:"Scroll"},
-  "about.eyebrow": {fr:"À propos", en:"About"},
-  "about.title": {fr:"Un profil hybride, façonné par le terrain", en:"A hybrid profile, shaped in the field"},
-  "about.p1": {fr:"Diplômé de SKEMA Business School (Licence Économie & Gestion) et de Grenoble École de Management (Mastère Spécialisé Technologies d'Innovation), j'ai construit mon parcours entre category management, finance d'entreprise et business development.", en:"A graduate of SKEMA Business School (Licence in Economics & Management) and Grenoble École de Management (Mastère Spécialisé in Innovation Technologies), I built my path across category management, corporate finance and business development."},
-  "about.p2": {fr:"Après avoir touché du doigt les limites de l'analyse business classique, j'ai fait le choix d'un virage stratégique vers l'IA appliquée à l'entreprise : je suis depuis octobre 2026 le MSc AI for Business d'Aivancity (Paris-Villejuif).", en:"After reaching the limits of classic business analysis, I chose a strategic pivot toward applied enterprise AI: since October 2026 I've been pursuing Aivancity's MSc AI for Business (Paris-Villejuif)."},
-  "about.p3": {fr:"Mon positionnement : traduire les besoins métier en solutions IA concrètes — Business Intelligence, agents Copilot Studio, bases du développement data (Python, SQL) — pour prolonger cette passerelle jusqu'au terrain technique.", en:"My positioning: translating business needs into concrete AI solutions — Business Intelligence, Copilot Studio agents, foundational data development (Python, SQL) — extending that bridge onto technical ground."},
-  "about.stat1": {fr:"Langues parlées", en:"Languages spoken"},
-  "about.stat2": {fr:"Secteurs traversés", en:"Sectors covered"},
-  "about.stat3": {fr:"Grenoble EM / SKEMA", en:"Grenoble EM / SKEMA"},
-  "about.stat4": {fr:"MSc AI for Business", en:"MSc AI for Business"},
-  "skills.eyebrow": {fr:"Compétences", en:"Skills"},
-  "skills.title": {fr:"Le cadran de compétences", en:"The skill dial"},
-  "skills.sub": {fr:"Chaque heure du cadran correspond à un pôle de compétence. Cliquez sur un repère pour en savoir plus.", en:"Each hour on the dial maps to a skill area. Click a marker to explore it."},
-  "exp.eyebrow": {fr:"Parcours", en:"Experience"},
-  "exp.title": {fr:"Expérience professionnelle", en:"Professional experience"},
-  "edu.eyebrow": {fr:"Formation", en:"Education"},
-  "edu.title": {fr:"Éducation & certifications", en:"Education & certifications"},
-  "edu.certSubhead": {fr:"Certifications", en:"Certifications"},
-  "focus.eyebrow": {fr:"Axes de travail", en:"Focus areas"},
-  "focus.title": {fr:"Agents IA, data & automatisation", en:"AI agents, data & automation"},
-  "focus.sub": {fr:"Des projets concrets, du prototype d'agent au tableau de bord, qui incarnent mon virage vers l'IA appliquée.", en:"Hands-on projects, from agent prototypes to dashboards, that embody my pivot toward applied AI."},
-  "lang.eyebrow": {fr:"Langues", en:"Languages"},
-  "lang.title": {fr:"Réserve de marche linguistique", en:"Language power reserve"},
-  "beyond.eyebrow": {fr:"Au-delà du travail", en:"Beyond work"},
-  "beyond.title": {fr:"Ce qui nourrit mon profil", en:"What shapes my profile"},
-  "contact.eyebrow": {fr:"Contact", en:"Contact"},
-  "contact.title": {fr:"Parlons de votre projet IA", en:"Let's talk about your AI project"},
-  "contact.email": {fr:"Écrire un email", en:"Send an email"},
-  "contact.linkedin": {fr:"LinkedIn", en:"LinkedIn"},
-  "contact.github": {fr:"GitHub", en:"GitHub"},
-  "footer.note": {fr:"Paris, France", en:"Paris, France"},
-  "chat.title": {fr:"FAQ — Jad", en:"FAQ — Jad"},
-  "chat.placeholder": {fr:"Pose ta question…", en:"Ask a question…"}
-};
-
-const heroTitle = {
-  fr: 'Jad — passerelle entre le <em>business</em> et la <em>data/IA</em>',
-  en: 'Jad — bridging <em>business</em> and <em>data/AI</em>'
-};
-
-let currentLang = 'fr';
-
-function applyLang(lang){
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dataset.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.getAttribute('data-i18n');
-    if(DICT[key]) el.textContent = DICT[key][lang];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-    const key = el.getAttribute('data-i18n-placeholder');
-    if(DICT[key]) el.setAttribute('placeholder', DICT[key][lang]);
-  });
-  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
-    const key = el.getAttribute('data-i18n-html');
-    if(key === 'hero.title') el.innerHTML = heroTitle[lang];
-  });
-  document.getElementById('langToggle').textContent = lang === 'fr' ? 'EN' : 'FR';
-  renderSkills(); renderTimeline(); renderEdu(); renderCerts(); renderFocus(); renderLang(); renderBeyond();
-}
-
-document.getElementById('langToggle').addEventListener('click', ()=>{
-  const next = currentLang === 'fr' ? 'en' : 'fr';
-  applyLang(next);
-  try { localStorage.setItem('jad-portfolio-lang', next); } catch(e) {}
-});
-
-/* ============================================================
-   DONNÉES — modifie librement ce contenu
-   ============================================================ */
-const SKILLS = [
-  { angle:0,
-    fr:{title:"Adoption IA & Change", desc:"Copilot 365, agents Copilot Studio, méthodologie d'adoption en entreprise."},
-    en:{title:"AI Adoption & Change", desc:"Copilot 365, Copilot Studio agents, enterprise adoption methodology."},
-    level:82 },
-  { angle:60,
-    fr:{title:"Business Development", desc:"Vente B2B de solutions data & IA, prospection, cycle de vente complexe."},
-    en:{title:"Business Development", desc:"B2B sales of data & AI solutions, prospecting, complex sales cycles."},
-    level:85 },
-  { angle:120,
-    fr:{title:"Analyse & Finance", desc:"Analyse de coûts, category management, lecture de données business."},
-    en:{title:"Analysis & Finance", desc:"Cost analysis, category management, reading business data."},
-    level:78 },
-  { angle:180,
-    fr:{title:"Langues", desc:"Français, anglais (C1, TOEIC 880+), arabe, espagnol (B2)."},
-    en:{title:"Languages", desc:"French, English (C1, TOEIC 880+), Arabic, Spanish (B2)."},
-    level:90 },
-  { angle:240,
-    fr:{title:"Univers Luxe", desc:"Horlogerie, mode, certification Inside LVMH 2024, expérience mannequinat."},
-    en:{title:"Luxury Universe", desc:"Horology, fashion, Inside LVMH 2024 certification, modeling experience."},
-    level:75 },
-  { angle:300,
-    fr:{title:"Data & IA appliquée", desc:"Python (bases), SQL, Power BI / Looker Studio, prototypage d'agents IA (Copilot Studio)."},
-    en:{title:"Applied Data & AI", desc:"Python (basics), SQL, Power BI / Looker Studio, AI agent prototyping (Copilot Studio)."},
-    level:62 },
-];
-
-function polar(angle, r, c){
-  const rad = (angle-90) * Math.PI/180;
-  return { x: c + r*Math.cos(rad), y: c + r*Math.sin(rad) };
-}
-
-function renderDialMarkers(){
-  const box = document.querySelector('.dial-box');
-  document.querySelectorAll('.marker').forEach(m=>m.remove());
-  const size = 170; // half of viewbox-equivalent, percentages computed below
-  SKILLS.forEach((s, i)=>{
-    const p = polar(s.angle, 44, 50); // percentages: center 50,50 radius 44
-    const el = document.createElement('div');
-    el.className = 'marker';
-    el.style.left = p.x + '%';
-    el.style.top = p.y + '%';
-    el.dataset.index = i;
-    el.title = s[currentLang].title;
-    el.addEventListener('click', ()=> setActiveSkill(i));
-    box.appendChild(el);
-  });
-}
-
-function setActiveSkill(i){
-  document.querySelectorAll('.marker').forEach((m,idx)=> m.classList.toggle('active', idx===i));
-  document.querySelectorAll('.skill-card').forEach((c,idx)=> c.classList.toggle('active', idx===i));
-  const hand = document.getElementById('dialHand');
-  hand.style.transform = `rotate(${SKILLS[i].angle - 90}deg)`;
-}
-
-function renderSkills(){
-  const wrap = document.getElementById('skillCards');
-  wrap.innerHTML = '';
-  SKILLS.forEach((s,i)=>{
-    const d = document.createElement('div');
-    d.className = 'skill-card' + (i===0 ? ' active' : '');
-    d.innerHTML = `<div class="row"><h3>${s[currentLang].title}</h3><span class="lvl">${s.level}%</span></div><p>${s[currentLang].desc}</p>`;
-    d.addEventListener('click', ()=> setActiveSkill(i));
-    wrap.appendChild(d);
-  });
-  renderDialMarkers();
-  setActiveSkill(0);
-}
-
-const EXPERIENCE = [
-  { meta:{fr:"Janv. — avril 2026", en:"Jan — Apr 2026"},
-    role:"SAGE Automotive Interiors · Rabat, Maroc",
-    fr:{title:"Assistant Finance d'entreprise — Stage", desc:"Analyse de données opérationnelles (Excel avancé : TCD, Power Query ; Microsoft Copilot) pour les reportings de gestion. Suivi budgétaire mensuel : identification et formalisation des écarts budget vs réalisé."},
-    en:{title:"Corporate Finance Assistant — Internship", desc:"Analyzed operational data (advanced Excel: pivot tables, Power Query; Microsoft Copilot) to feed management reporting. Monthly budget tracking: identifying and formalizing budget-vs-actual variances."} },
-  { meta:{fr:"Sept. 2023 — nov. 2025", en:"Sep 2023 — Nov 2025"},
-    role:"Centrale Intersport France · Paris",
-    fr:{title:"Category Manager Fitness & Textile", desc:"Pilotage de la performance catégorie sous Power BI (+100 benchmarks et indicateurs clés). Gestion du pricing et des promotions avec plus de 20 fournisseurs internationaux (Nike, Adidas, Skechers, Fila…)."},
-    en:{title:"Category Manager, Fitness & Textile", desc:"Drove category performance in Power BI (100+ benchmarks and KPIs). Managed pricing and promotions with 20+ international suppliers (Nike, Adidas, Skechers, Fila…)."} },
-  { meta:{fr:"Oct. 2023 — avril 2025", en:"Oct 2023 — Apr 2025"},
-    role:"Avant-Garde · Grenoble",
-    fr:{title:"Content Lead (CDD temps partiel)", desc:"Pilotage de la stratégie éditoriale du blog et du magazine de l'école ; production et supervision de contenus mode, dans la continuité des codes du luxe."},
-    en:{title:"Content Lead (part-time)", desc:"Drove the editorial strategy of the school's blog and magazine; produced and supervised fashion content inspired by luxury codes."} },
-  { meta:{fr:"Janv. — avril 2023", en:"Jan — Apr 2023"},
-    role:"Links Consultant · Lille",
-    fr:{title:"Business Developer & Consultant Stratégie Digitale", desc:"Accompagnement de PME dans leur transformation digitale : diagnostics (Google Analytics / Search Console), optimisation SEO, prospection et vente de solutions data & IA. Première expérience professionnelle en France."},
-    en:{title:"Business Developer & Digital Strategy Consultant", desc:"Supported SMEs through digital transformation: diagnostics (Google Analytics / Search Console), SEO optimization, prospecting and selling data & AI solutions. First professional experience in France."} },
-];
-
-function renderTimeline(){
-  const wrap = document.getElementById('timeline');
-  wrap.innerHTML = '';
-  EXPERIENCE.forEach(e=>{
-    const d = document.createElement('div');
-    d.className = 'tl-item';
-    d.innerHTML = `<div class="meta">${e.meta[currentLang]}</div>
-      <h3>${e.role}</h3>
-      <div class="role">${e[currentLang].title}</div>
-      <p>${e[currentLang].desc}</p>`;
-    wrap.appendChild(d);
-  });
-}
-
-const EDUCATION = [
-  { meta:{fr:"Depuis oct. 2026", en:"Since Oct 2026"},
-    school:"Aivancity, Paris-Villejuif",
-    fr:{desc:"MSc AI for Business — Business Intelligence (SQL, Power BI), statistiques, algèbre linéaire, IA générative. Projet de groupe « Clinique de l'IA/Data » (automatisation des CV, RH)."},
-    en:{desc:"MSc AI for Business — Business Intelligence (SQL, Power BI), statistics, linear algebra, generative AI. Group project “Clinique de l'IA/Data” (CV automation, HR)."} },
-  { meta:{fr:"2022 — 2025 · Mastère Spécialisé", en:"2022 — 2025 · Mastère Spécialisé"},
-    school:"Grenoble École de Management",
-    fr:{desc:"Technologies d'Innovation — pilotage de projets technologiques, transformation digitale, stratégie d'innovation."},
-    en:{desc:"Innovation Technologies — technology project management, digital transformation, innovation strategy."} },
-  { meta:{fr:"2022 — 2025 · Licence", en:"2022 — 2025 · Bachelor's"},
-    school:"SKEMA Business School",
-    fr:{desc:"Licence Économie & Gestion — finance, analyse financière, marketing, statistiques, systèmes d'information."},
-    en:{desc:"Bachelor's in Economics & Management — finance, financial analysis, marketing, statistics, information systems."} },
-  { meta:{fr:"2020 — 2022 · Classes préparatoires", en:"2020 — 2022 · Prep school"},
-    school:"Lycée Gaston Berger, Lille",
-    fr:{desc:"Classes préparatoires économiques & commerciales, à son arrivée en France."},
-    en:{desc:"Economics & business preparatory classes, following his arrival in France."} },
-];
-
-const CERTIFICATIONS = [
-  { meta:{fr:"2026 · Google", en:"2026 · Google"}, name:"Google AI Essentials",
-    fr:{desc:"Spécialisation sur les fondamentaux de l'IA appliquée."}, en:{desc:"Specialization on applied AI fundamentals."} },
-  { meta:{fr:"2026 · Google", en:"2026 · Google"}, name:"Certificat professionnel Google AI",
-    fr:{desc:"Certification professionnelle Google sur l'IA."}, en:{desc:"Google professional certificate on AI."} },
-  { meta:{fr:"En cours · IBM", en:"In progress · IBM"}, name:"IBM Generative AI Engineering",
-    fr:{desc:"Module « Introduction to AI » — 8/16 modules complétés."}, en:{desc:"“Introduction to AI” module — 8/16 modules completed."} },
-  { meta:{fr:"TOSA · Office 365", en:"TOSA · Office 365"}, name:"TOSA Excel & PowerPoint",
-    fr:{desc:"Traitement et visualisation des données."}, en:{desc:"Data processing and visualization."} },
-  { meta:{fr:"880/990", en:"880/990"}, name:"TOEIC",
-    fr:{desc:"Anglais — niveau C1."}, en:{desc:"English — C1 level."} },
-];
-
-function renderEdu(){
-  const wrap = document.getElementById('eduGrid');
-  wrap.innerHTML = '';
-  EDUCATION.forEach(e=>{
-    const d = document.createElement('div');
-    d.className = 'edu-card';
-    d.innerHTML = `<div class="meta">${e.meta[currentLang]}</div><h3>${e.school}</h3><p>${e[currentLang].desc}</p>`;
-    wrap.appendChild(d);
-  });
-}
-
-function renderCerts(){
-  const wrap = document.getElementById('certGrid');
-  wrap.innerHTML = '';
-  CERTIFICATIONS.forEach(c=>{
-    const d = document.createElement('div');
-    d.className = 'edu-card';
-    d.innerHTML = `<div class="meta">${c.meta[currentLang]}</div><h3>${c.name}</h3><p>${c[currentLang].desc}</p>`;
-    wrap.appendChild(d);
-  });
-}
-
-const FOCUS = [
-  { fr:{title:"Talent & Adoption Copilot", desc:"Prototype d'agent IA (Microsoft Copilot Studio) : base RH conversationnelle (congés, onboarding, formation) couplée à un module de détection des tâches répétitives et de recommandation d'automatisation."},
-    en:{title:"Talent & Adoption Copilot", desc:"AI agent prototype (Microsoft Copilot Studio): a conversational HR base (leave, onboarding, training) paired with a module that flags repetitive tasks and suggests automation."},
-    tags:["Copilot Studio","Agent IA"] },
-  { fr:{title:"Clinique de l'IA/Data — Aivancity", desc:"Projet de groupe du MSc AI for Business autour de l'automatisation des CV (volet RH) : collecte de données web (scraping) de job boards, suivi des tâches sous Jira."},
-    en:{title:"Clinique de l'IA/Data — Aivancity", desc:"MSc AI for Business group project on CV automation (HR track): web scraping of job boards, task tracking in Jira."},
-    tags:["Scraping","Jira"] },
-  { fr:{title:"Mini-projet Business Intelligence", desc:"Modélisation d'une base de données et construction d'un tableau de bord (SQLite, Looker Studio) à partir de données métier ; rédaction de requêtes SQL."},
-    en:{title:"Business Intelligence mini-project", desc:"Data modeling and dashboard build (SQLite, Looker Studio) from real business data; wrote the underlying SQL queries."},
-    tags:["SQL","Looker Studio"] },
-  { fr:{title:"Prototype no-code — Base44", desc:"Conception et développement d'une application fonctionnelle sans code pour valider un cas d'usage métier."},
-    en:{title:"No-code prototype — Base44", desc:"Designed and built a working no-code application to validate a business use case."},
-    tags:["No-code","Base44"] },
-];
-
-function renderFocus(){
-  const wrap = document.getElementById('focusGrid');
-  wrap.innerHTML = '';
-  FOCUS.forEach((f,i)=>{
-    const d = document.createElement('div');
-    d.className = 'focus-card';
-    d.innerHTML = `<span class="idx">0${i+1}</span><h3>${f[currentLang].title}</h3><p>${f[currentLang].desc}</p>
-      <div class="tags">${f.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
-    wrap.appendChild(d);
-  });
-}
-
-const LANGS = [
-  { name:"Français", level:100, sub:{fr:"Langue maternelle", en:"Native"} },
-  { name:"English", level:88, sub:{fr:"C1 · TOEIC 880+", en:"C1 · TOEIC 880+"} },
-  { name:"العربية", level:92, sub:{fr:"Courant", en:"Fluent"} },
-  { name:"Español", level:65, sub:{fr:"Niveau B2", en:"B2 level"} },
-];
-
-function gaugeSVG(level){
-  const r = 44, c = 2*Math.PI*r;
-  const offset = c * (1 - level/100);
-  return `<svg class="gauge" viewBox="0 0 104 104">
-    <circle class="track" cx="52" cy="52" r="${r}"></circle>
-    <circle class="fill" cx="52" cy="52" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"></circle>
-    <text x="52" y="57" text-anchor="middle">${level}%</text>
-  </svg>`;
-}
-
-function renderLang(){
-  const wrap = document.getElementById('langGrid');
-  wrap.innerHTML = '';
-  LANGS.forEach(l=>{
-    const d = document.createElement('div');
-    d.className = 'lang-card';
-    d.innerHTML = `${gaugeSVG(l.level)}<h3>${l.name}</h3><p>${l.sub[currentLang]}</p>`;
-    wrap.appendChild(d);
-  });
-}
-
-const BEYOND = [
-  { mark:"✦", fr:{title:"Inside LVMH 2024", desc:"Certification sur l'univers et les codes du luxe."}, en:{title:"Inside LVMH 2024", desc:"Certification on the codes and culture of luxury."} },
-  { mark:"✦", fr:{title:"Horlogerie & mode", desc:"Passion pour l'univers du luxe, expérience en mannequinat et représentation de marque."}, en:{title:"Horology & fashion", desc:"Passion for the luxury world, modeling and brand representation experience."} },
-  { mark:"✦", fr:{title:"Bénévolat APAJH du Nord", desc:"Encadrement de séjours spécialisés pour personnes en situation de handicap (2024)."}, en:{title:"APAJH du Nord volunteering", desc:"Led specialized stays for people with disabilities (2024)."} },
-  { mark:"✦", fr:{title:"Discipline sportive", desc:"Pratique sportive régulière, en parallèle des études et du travail."}, en:{title:"Sporting discipline", desc:"Consistent sports practice alongside studies and work."} },
-];
-
-function renderBeyond(){
-  const wrap = document.getElementById('beyondList');
-  wrap.innerHTML = '';
-  BEYOND.forEach(b=>{
-    const d = document.createElement('div');
-    d.className = 'beyond-item';
-    d.innerHTML = `<div class="mark">${b.mark}</div><div><h3>${b[currentLang].title}</h3><p>${b[currentLang].desc}</p></div>`;
-    wrap.appendChild(d);
-  });
-}
-
-/* ============================================================
-   NAV mobile
-   ============================================================ */
-document.getElementById('navToggle').addEventListener('click', ()=>{
-  document.getElementById('navList').classList.toggle('open');
-  document.getElementById('navToggle').classList.toggle('open');
-});
-document.querySelectorAll('#navList a').forEach(a=>{
-  a.addEventListener('click', ()=> {
-    document.getElementById('navList').classList.remove('open');
-    document.getElementById('navToggle').classList.remove('open');
-  });
-});
-
-/* ============================================================
-   Reveal on scroll
-   ============================================================ */
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-}, {threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
-
-/* ============================================================
-   CHATBOT FAQ (règles simples, pas d'appel API)
-   ============================================================ */
-const FAQ = [
-  { keys:["profil","who are you","présente","presente","qui es"],
-    fr:"Jad est un profil hybride business × IA : category management, analyse financière et business development data/IA, aujourd'hui en MSc AI for Business à Aivancity.",
-    en:"Jad has a hybrid business × AI profile: category management, financial analysis and data/AI business development, now pursuing an MSc AI for Business at Aivancity." },
-  { keys:["formation","étude","etude","school","education","aivancity","gem","grenoble"],
-    fr:"Diplômé de Grenoble École de Management (PGE + Mastère Spécialisé), il rejoint le MSc AI for Business d'Aivancity en alternance dès septembre 2026.",
-    en:"A graduate of Grenoble École de Management (PGE + Mastère Spécialisé), he's joining Aivancity's MSc AI for Business as a work-study student from September 2026." },
-  { keys:["langue","language","parle","speak"],
-    fr:"Il est quadrilingue : français, anglais (C1, TOEIC 880+), arabe et espagnol (B2).",
-    en:"He's quadrilingual: French, English (C1, TOEIC 880+), Arabic and Spanish (B2)." },
-  { keys:["contact","email","mail","joindre","reach","linkedin"],
-    fr:`Vous pouvez le contacter par email (${CONFIG.email}) ou via LinkedIn — liens dans la section Contact.`,
-    en:`You can reach him by email (${CONFIG.email}) or via LinkedIn — links in the Contact section.` },
-  { keys:["copilot","agent","ia","ai","projet"],
-    fr:"Il a une expérience concrète de conception d'agents dans Copilot Studio et se positionne sur les stratégies d'adoption de l'IA en entreprise.",
-    en:"He has hands-on experience building agents in Copilot Studio and focuses on enterprise AI adoption strategy." },
-];
-
-const DEFAULT_ANSWER = {
-  fr: "Je n'ai pas cette information précise — le mieux est de contacter Jad directement via la section Contact !",
-  en: "I don't have that exact information — the best move is to contact Jad directly via the Contact section!"
-};
-
-const CHIPS = [
-  {fr:"Quel est ton profil ?", en:"What's your profile?"},
-  {fr:"Quelle formation ?", en:"What education?"},
-  {fr:"Quelles langues ?", en:"What languages?"},
-  {fr:"Comment te contacter ?", en:"How to contact you?"},
-];
-
-function chatAnswer(text){
-  const t = text.toLowerCase();
-  const hit = FAQ.find(f => f.keys.some(k => t.includes(k)));
-  return hit ? hit[currentLang] : DEFAULT_ANSWER[currentLang];
-}
-
-function addMsg(text, who){
-  const body = document.getElementById('chatBody');
-  const d = document.createElement('div');
-  d.className = 'msg ' + who;
-  d.textContent = text;
-  body.appendChild(d);
-  body.scrollTop = body.scrollHeight;
-}
-
-function renderChips(){
-  const wrap = document.getElementById('chatChips');
-  wrap.innerHTML = '';
-  CHIPS.forEach(c=>{
-    const b = document.createElement('button');
-    b.textContent = c[currentLang];
-    b.addEventListener('click', ()=>{
-      addMsg(c[currentLang], 'user');
-      setTimeout(()=> addMsg(chatAnswer(c.fr + ' ' + c.en), 'bot'), 300);
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var stored = null;
+  try { stored = localStorage.getItem('jad-theme'); } catch(e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var initial = stored || (prefersDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+  if (toggle) {
+    toggle.addEventListener('click', function(){
+      var current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', current);
+      try { localStorage.setItem('jad-theme', current); } catch(e) {}
     });
-    wrap.appendChild(b);
-  });
-}
-
-document.getElementById('chatFab').addEventListener('click', ()=>{
-  const panel = document.getElementById('chatPanel');
-  panel.classList.toggle('open');
-  if(panel.classList.contains('open') && document.getElementById('chatBody').children.length === 0){
-    addMsg(currentLang==='fr' ? "Bonjour ! Une question sur le profil de Jad ?" : "Hi! Any question about Jad's profile?", 'bot');
-    renderChips();
   }
-});
-document.getElementById('chatClose').addEventListener('click', ()=>{
-  document.getElementById('chatPanel').classList.remove('open');
-});
-document.getElementById('chatSend').addEventListener('click', sendChat);
-document.getElementById('chatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendChat(); });
-function sendChat(){
-  const input = document.getElementById('chatInput');
-  const val = input.value.trim();
-  if(!val) return;
-  addMsg(val, 'user');
-  input.value = '';
-  setTimeout(()=> addMsg(chatAnswer(val), 'bot'), 300);
-}
+})();
 
-/* ============================================================
-   INIT
-   ============================================================ */
-let initialLang = 'fr';
-try {
-  const saved = localStorage.getItem('jad-portfolio-lang');
-  if (saved === 'fr' || saved === 'en') initialLang = saved;
-  else if (navigator.language && navigator.language.toLowerCase().startsWith('en')) initialLang = 'en';
-} catch(e) {}
-applyLang(initialLang);
+(function(){
+  var MS_DAY = 1000 * 60 * 60 * 24;
+  var now = new Date();
+  document.querySelectorAll('.cv-doc-countdown').forEach(function(el){
+    var target = new Date(el.dataset.available + 'T00:00:00');
+    var days = Math.ceil((target - now) / MS_DAY);
+    if (days <= 0) {
+      el.textContent = 'disponible dès maintenant';
+      el.classList.add('is-now');
+    } else if (days === 1) {
+      el.textContent = 'disponible demain';
+    } else if (days <= 60) {
+      el.textContent = 'disponible dans ' + days + ' jours';
+    }
+    // beyond 60 days, keep the original human-readable month text
+  });
+})();
 </script>
+
 </body>
 </html>
