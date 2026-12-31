@@ -74,11 +74,11 @@
 <div class="hero">
   <nav class="nav">
     <span class="brand">Talent &amp; Adoption Copilot</span>
-    <span class="nav-note">Prototype — Jad Sayadi</span>
+    <span class="nav-note">Prototype par Jad Sayadi</span>
   </nav>
   <div class="hero-inner">
     <h1>Aider une équipe à adopter un nouvel outil, <em>sans ticket support</em>.</h1>
-    <p>Recréation web d'un agent initialement prototypé sur Microsoft Copilot Studio : un copilote interne qui répond aux questions des équipes pendant le déploiement d'un nouvel outil — ici, un CRM fictif, « NovaCRM ».</p>
+    <p>Recréation web d'un agent initialement prototypé sur Microsoft Copilot Studio : un copilote interne qui répond aux questions des équipes pendant le déploiement d'un nouvel outil, ici un CRM fictif, « NovaCRM ».</p>
   </div>
 </div>
 
@@ -90,10 +90,10 @@
 
   <div class="chat-shell">
     <div class="chat-top">
-      <div><div class="ct-title">NovaCRM — Assistant d'adoption</div><div class="ct-sub">Base de connaissance : 6 fiches</div></div>
+      <div><div class="ct-title">NovaCRM : assistant d'adoption</div><div class="ct-sub">Base de connaissance : 6 fiches</div></div>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg bot">Bonjour ! Je peux vous aider à prendre en main NovaCRM — posez-moi une question, ou choisissez-en une ci-dessous.</div>
+      <div class="msg bot">Bonjour ! Je peux vous aider à prendre en main NovaCRM. Posez-moi une question, ou choisissez-en une ci-dessous.</div>
     </div>
     <div class="chips">
       <button class="chip" data-q="contact">Comment créer un nouveau contact ?</button>
@@ -133,7 +133,7 @@ const KB = [
   { id:"export", q:"comment exporter rapport rapports donnees telecharger", a:"Ouvrez le rapport souhaité → icône d'export en haut à droite → choisissez le format (Excel ou PDF) → Télécharger. L'export inclut les filtres actifs." },
   { id:"bug", q:"qui contacter bug probleme panne erreur support", a:"Pour un bug bloquant, écrivez à support-novacrm@entreprise.exemple avec une capture d'écran. Pour une question d'usage, ce chat reste disponible 24/7." },
   { id:"acces", q:"comment donner acces collegue partager droits utilisateur", a:"Paramètres → Équipe → Inviter un membre → renseignez son email et son rôle (Lecture, Édition ou Admin). Il recevra un lien d'activation par email." },
-  { id:"mobile", q:"application mobile telephone smartphone", a:"NovaCRM est disponible sur iOS et Android via l'App Store / Google Play — connexion avec les mêmes identifiants que sur le web." },
+  { id:"mobile", q:"application mobile telephone smartphone", a:"NovaCRM est disponible sur iOS et Android via l'App Store / Google Play. Connexion avec les mêmes identifiants que sur le web." },
   { id:"notifs", q:"notifications alertes rappels desactiver parametrer", a:"Paramètres → Notifications → activez ou désactivez chaque type d'alerte (nouveaux contacts, rappels, mentions) selon vos préférences." }
 ];
 
@@ -171,7 +171,7 @@ function ask(question){
   if(entry && confidence >= 25){
     addMsg(entry.a, 'bot', confidence);
   } else {
-    addMsg("Je ne suis pas sûr de bien comprendre cette question — je préfère vous rediriger vers l'équipe support plutôt que de deviner.", 'bot', confidence);
+    addMsg("Je ne suis pas sûr de bien comprendre cette question. Je préfère vous rediriger vers l'équipe support plutôt que de deviner.", 'bot', confidence);
   }
   answered++; confSum += confidence;
   document.getElementById('statAnswered').textContent = answered;

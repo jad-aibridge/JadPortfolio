@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Copilote Business — un assistant data pour PME, par Jad Sayadi</title>
+<title>Copilote Business, un assistant data pour PME, par Jad Sayadi</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
@@ -200,11 +200,11 @@
 <div class="hero">
   <nav class="nav">
     <span class="brand">Copilote Business</span>
-    <span class="nav-note">Prototype — Jad Sayadi</span>
+    <span class="nav-note">Prototype par Jad Sayadi</span>
   </nav>
   <div class="hero-inner">
     <h1>Posez une question sur vos ventes.<br>Pas un tableau de <em>40 colonnes</em>.</h1>
-    <p>Un copilote data pensé pour les petites équipes qui n'ont ni data analyst, ni temps à perdre dans Excel — on pose la question en français, il répond avec le bon graphique.</p>
+    <p>Un copilote data pensé pour les petites équipes qui n'ont ni data analyst, ni temps à perdre dans Excel. On pose la question en français, il répond avec le bon graphique.</p>
     <a href="#demo" class="hero-cta">Essayer la démo ↓</a>
 
     <div class="kpi-strip">
@@ -252,6 +252,8 @@
         <button class="chip" data-q="produit">Quel est le produit le plus vendu ?</button>
         <button class="chip" data-q="trimestre">Comment évoluent les ventes ce trimestre ?</button>
         <button class="chip" data-q="ville">Quelle ville est la plus rentable ?</button>
+        <button class="chip" data-q="mois">Quel est le meilleur mois de l'année ?</button>
+        <button class="chip" data-q="annee">Comment se compare 2026 à 2025 ?</button>
       </div>
       <div class="ask-row">
         <input class="ask-input" id="askInput" type="text" placeholder="Ex : quelle ville a la meilleure marge ?">
@@ -265,7 +267,7 @@
 <div class="how">
   <div class="section-head">
     <h2>Comment c'est construit</h2>
-    <p>Pensé pour être explicable de bout en bout — pas une boîte noire.</p>
+    <p>Pensé pour être explicable de bout en bout : pas une boîte noire.</p>
   </div>
   <div class="how-grid">
     <div class="how-item">
@@ -276,12 +278,12 @@
     <div class="how-item">
       <span class="how-n">2</span>
       <h3>La compréhension</h3>
-      <p>Un moteur de correspondance d'intentions qui tourne en <b>Python, directement dans le navigateur</b> (WebAssembly, via Pyodide) : la question est comparée à trois intentions business type par recouvrement pondéré de mots-clés, avec un score de confiance affiché. Un repli en JavaScript prend le relais si le navigateur ne peut pas charger Python. Pensé pour être branché à un vrai modèle de langage ensuite.</p>
+      <p>Un moteur de correspondance d'intentions qui tourne en <b>Python, directement dans le navigateur</b> (WebAssembly, via Pyodide) : la question est comparée à cinq intentions business type par recouvrement pondéré de mots-clés, avec un score de confiance affiché. Un repli en JavaScript prend le relais si le navigateur ne peut pas charger Python. Pensé pour être branché à un vrai modèle de langage ensuite.</p>
     </div>
     <div class="how-item">
       <span class="how-n">3</span>
       <h3>La restitution</h3>
-      <p>Chaque réponse déclenche le bon graphique plutôt qu'un paragraphe — avec une palette de couleurs testée pour rester lisible, daltonisme inclus.</p>
+      <p>Chaque réponse déclenche le bon graphique plutôt qu'un paragraphe, avec une palette de couleurs testée pour rester lisible, daltonisme inclus.</p>
     </div>
   </div>
 </div>
@@ -359,7 +361,7 @@ function answerFor(intent){
   if(intent === 'produit'){
     catChart.data.datasets[0].backgroundColor = categories.map((c,i)=> i===0 ? '#257de0' : '#d8dcd3');
     catChart.update();
-    return "Les <b>boissons fraîches</b> arrivent en tête avec 128 k€ de CA, soit 41 % du total — tirées par le Smoothie Mangue-Passion, best-seller du réseau.";
+    return "Les <b>boissons fraîches</b> arrivent en tête avec 128 k€ de CA, soit 41 % du total, portées par le Smoothie Mangue-Passion, best-seller du réseau.";
   }
   if(intent === 'trimestre'){
     trendChart.data.datasets[0].pointBackgroundColor = monthly.map((v,i)=> i>=9 ? '#f47230' : '#257de0');
@@ -374,15 +376,30 @@ function answerFor(intent){
     catChart.update();
     document.querySelector('#demo .chart-box:nth-child(2) h3').textContent = 'Marge par ville';
     document.querySelector('#demo .chart-box:nth-child(2) .chart-sub').textContent = 'En % du CA local, 2026';
-    return "<b>Paris</b> a la meilleure marge du réseau (34 %), devant Lyon (31 %). Lille reste le point faible (27 %) — sans doute un sujet d'implantation à regarder.";
+    return "<b>Paris</b> a la meilleure marge du réseau (34 %), devant Lyon (31 %). Lille reste le point faible (27 %), sans doute un sujet d'implantation à regarder.";
   }
-  return "Je ne sais pas encore répondre précisément à ça — ce prototype couvre pour l'instant trois types de questions business. Voici un aperçu global en attendant une vraie couche IA.";
+  if(intent === 'mois'){
+    trendChart.data.datasets[0].pointBackgroundColor = monthly.map((v,i)=> i===11 ? '#00b894' : '#257de0');
+    trendChart.data.datasets[0].pointRadius = monthly.map((v,i)=> i===11 ? 6 : 3);
+    trendChart.update();
+    return "<b>Décembre</b> est le meilleur mois de l'année avec 34 k€ de CA, porté par les achats de fin d'année sur les points de vente les plus fréquentés.";
+  }
+  if(intent === 'annee'){
+    trendChart.data.datasets[0].borderColor = '#00b894';
+    trendChart.data.datasets[0].backgroundColor = 'rgba(0,184,148,0.08)';
+    trendChart.data.datasets[0].pointBackgroundColor = '#00b894';
+    trendChart.update();
+    return "2026 affiche <b>312 400 € de CA, soit +18 % vs 2025</b>, une progression portée par l'ouverture de nouveaux points de vente et le pic de fin d'année.";
+  }
+  return "Je ne sais pas encore répondre précisément à ça. Ce prototype couvre pour l'instant cinq types de questions business. Voici un aperçu global en attendant une vraie couche IA.";
 }
 
 const INTENT_KEYWORDS_JS = {
   produit: ['produit','vendu','categorie','best','seller','populaire','top'],
   trimestre: ['trimestre','evolu','tendance','mois','croissance','progresse','evolution'],
-  ville: ['ville','rentable','marge','region','implantation']
+  ville: ['ville','rentable','marge','region','implantation'],
+  mois: ['mois','meilleur','annee','decembre','saison','pic'],
+  annee: ['2026','2025','annee','compare','comparaison','vs','progression']
 };
 function normalizeJS(t){
   let x = t.toLowerCase();
@@ -408,7 +425,9 @@ import re
 INTENT_KEYWORDS = {
     "produit": ["produit","vendu","categorie","best","seller","populaire","top"],
     "trimestre": ["trimestre","evolu","tendance","mois","croissance","progresse","evolution"],
-    "ville": ["ville","rentable","marge","region","implantation"]
+    "ville": ["ville","rentable","marge","region","implantation"],
+    "mois": ["mois","meilleur","annee","decembre","saison","pic"],
+    "annee": ["2026","2025","annee","compare","comparaison","vs","progression"]
 }
 
 def normalize(text):

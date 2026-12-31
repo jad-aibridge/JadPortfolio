@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinique CV — Screening RH assisté, par Jad Sayadi</title>
+<title>Clinique CV, Screening RH assisté, par Jad Sayadi</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.css">
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
@@ -92,11 +92,11 @@
 <div class="hero">
   <nav class="nav">
     <span class="brand">Clinique CV</span>
-    <span class="nav-note">Prototype — Jad Sayadi</span>
+    <span class="nav-note">Prototype par Jad Sayadi</span>
   </nav>
   <div class="hero-inner">
-    <h1>Un moteur de <em>matching RH</em> qui tourne en Python — dans votre navigateur.</h1>
-    <p>Prototype personnel construit en écho à mon projet de groupe « Clinique IA/Data » à Aivancity (sélection de CV pour les équipes RH). Le scoring s'exécute réellement en Python, via WebAssembly (Pyodide) — pas de serveur, pas de simulation.</p>
+    <h1>Un moteur de <em>matching RH</em> qui tourne en Python, dans votre navigateur.</h1>
+    <p>Prototype personnel construit en écho à mon projet de groupe « Clinique IA/Data » à Aivancity (sélection de CV pour les équipes RH). Le scoring s'exécute réellement en Python, via WebAssembly (Pyodide). Pas de serveur, pas de simulation.</p>
     <div class="engine-status" id="engineStatus"><span class="dot" id="engineDot"></span><span id="engineLabel">Chargement du moteur Python…</span></div>
   </div>
 </div>
@@ -104,13 +104,13 @@
 <div class="wrap">
   <div class="section-head">
     <h2>Testez-le</h2>
-    <p>Une offre d'emploi et 4 profils fictifs (données de démonstration). Modifiez les textes si vous voulez, puis relancez l'analyse — le score est recalculé en direct.</p>
+    <p>Une offre d'emploi et 4 profils fictifs (données de démonstration). Modifiez les textes si vous voulez, puis relancez l'analyse : le score est recalculé en direct.</p>
   </div>
 
   <div class="panel">
     <div class="job-box">
       <label>Offre d'emploi</label>
-      <textarea id="jobDesc">Data Business Analyst — PME. Vous maîtrisez Power BI et SQL pour construire des tableaux de bord. Une appétence pour l'IA générative et l'automatisation est un plus. Anglais professionnel requis. Autonomie et sens du business attendus.</textarea>
+      <textarea id="jobDesc">Data Business Analyst, PME. Vous maîtrisez Power BI et SQL pour construire des tableaux de bord. Une appétence pour l'IA générative et l'automatisation est un plus. Anglais professionnel requis. Autonomie et sens du business attendus.</textarea>
     </div>
     <button class="run-btn" id="runBtn" disabled>Analyser les candidats</button>
 
@@ -134,7 +134,7 @@
     <div class="how-item">
       <span class="how-n">3</span>
       <h3>Un repli assumé</h3>
-      <p>Si le navigateur ne peut pas charger Pyodide (réseau lent, restriction), la même logique tourne en JavaScript pur — l'outil reste utilisable.</p>
+      <p>Si le navigateur ne peut pas charger Pyodide (réseau lent, restriction), la même logique tourne en JavaScript pur : l'outil reste utilisable.</p>
     </div>
   </div>
   <p class="note">Candidats et offre : données fictives, à but de démonstration uniquement.</p>
@@ -241,11 +241,11 @@ async function initPyodide(){
     pyodideReady = py;
     usingPython = true;
     statusDot.className = 'dot ok';
-    statusLabel.textContent = 'Moteur Python (Pyodide) chargé — scoring exécuté en WebAssembly';
+    statusLabel.textContent = 'Moteur Python (Pyodide) chargé, scoring exécuté en WebAssembly';
   }catch(e){
     usingPython = false;
     statusDot.className = 'dot fallback';
-    statusLabel.textContent = 'Pyodide indisponible ici — repli sur le moteur JavaScript équivalent';
+    statusLabel.textContent = 'Pyodide indisponible ici, repli sur le moteur JavaScript équivalent';
   }
   runBtn.disabled = false;
 }
